@@ -45,18 +45,21 @@ $0$ and $2$ are units. Separate them by writing
 \[
  W(y)=1+uy^2+E(y),\qquad u=1/8,\qquad q=-1/u=-8 .
 \]
-Every nonzero coefficient $[y^k]E$ has valuation at least $k/4$ and at
-least $1/2$. Indeed $3^{k/4}\ge4k+1$ for $k\ge16$, by comparing consecutive
-ratios starting at $16$. For $1\le k<16$ other than $2$, the only
-denominators $4k+1$ divisible by $3$ occur at $k=5,8,11,14$ and have
-valuations $1,1,2,1$. The assertion follows directly. In particular $E$
-converges on the closed unit disk. For $j,r\ge1$ write
+Write $e_i=[y^i]E$. We have $\val(e_i)\ge i/3$ and
+$\val(e_i)\ge1/2$ for each nonzero coefficient. For $i\ge30$ use
+$3^{i/6}\ge4i+1$, by comparing consecutive ratios starting at $30$.
+For $1\le i<30$, $i\ne2$, the only cases with
+$6\val(4i+1)>i$ are $i=5,11,20$. In each case the last ternary digit
+is $2$, so $3\mid\binom{2i}{i}$, which supplies the required factor.
+In particular $E$ converges on the closed unit disk. For $j,r\ge1$ put
 \begin{equation}\label{coeff}
- c_{jr}=[y^{2r}]E(y)^j,\qquad
- \val(c_{jr})\ge\lceil\max(j,r)/2\rceil .
+ c_{jr}=[y^{2r}]E^j,\qquad
+ \val(c_{jr})\ge \left\lceil\max(2r/3,j/2)\right\rceil .
 \end{equation}
-Indeed a product of total degree $2r$ has valuation at least $r/2$ and
-$j/2$. It contains $w^{2r}=3^r$, so its valuation is integral.
+The valuation is integral since every monomial contains $w^{2r}=3^r$.
+For $r=3,4$ we also have $\val(c_{jr})\ge r$: for $i\le8$ every
+nonzero $e_i$ has valuation at least $i/2$, as the central binomial
+coefficient cancels the factor of $3$ in $4i+1$ at $i=5,8$.
 
 For each $m\ge1$, Lagrange inversion gives
 \[
@@ -72,7 +75,7 @@ For the second identity, $(8m)!\binom{9m}{m}=(9m)!/m!$ has valuation
 $4m$ by Legendre's formula since $9m$ and $m$ have the same base-$3$
 digit sum.
 
-\section{Constant and linear terms}
+\section{Expansion at the constant term}
 
 Expanding in $E/(1+uy^2)$ and extracting the coefficient of $y^{2m}$ gives
 \[
@@ -84,30 +87,18 @@ where
        \frac{\binom{9m+j-r}{m-r}}{\binom{9m}{m}}\\
  &=\frac{9(-1)^j}{j!}\,\frac{m!}{(m-r)!}\frac{(9m+j-r)!}{(9m)!}.
 \end{align*}
-For fixed $j,r$, the second line gives a rational function regular at zero. When
-$r>j$, cancel the factors $m$ and $9m$ before evaluation. The two formulas
-are
-\begin{equation}\label{factor}
- B_{jr}(z)=
- \begin{cases}
- \displaystyle\binom{r-1}{j}\,
- \frac{\prod_{i=1}^{r-1}(1-z/i)}{\prod_{i=1}^{r-j-1}(1-9z/i)},&r>j,\\[8pt]
- \displaystyle\frac{9(-1)^{j+r-1}z}{r\binom jr}
- \prod_{i=1}^{r-1}(1-z/i)\prod_{i=1}^{j-r}(1+9z/i),&r\le j.
- \end{cases}
-\end{equation}
-We will use the two sums
+For fixed $j,r$ this factorial ratio is a rational function of $m$.
+It is regular at zero: when $r>j$, cancel the factors $m$ and $9m$.
+The remaining factorials at zero give
 \[
- F_0=9+\sum_{j,r\ge1}c_{jr}q^r B_{jr}(0),\qquad
- F_1=\sum_{j,r\ge1}c_{jr}q^r B'_{jr}(0).
+ B_{jr}(0)=\begin{cases}\binom{r-1}{j}& r>j,\\0&r\le j.\end{cases}
 \]
-The first converges by \eqref{coeff} and \eqref{factor}. We prove convergence
-of the second in Section~\ref{linear}. For $m$ divisible by $27$ we
-will approximate $F(m)$ by $F_0+mF_1$.
+The sum $F_0=9+\sum_{j,r\ge1}c_{jr}q^r B_{jr}(0)$ converges by
+\eqref{coeff}.
 
 \section{The constant vanishes by triplication}
 
-By \eqref{factor}, $F_0-9$ contains only $r>j$, with
+The sum $F_0-9$ contains only $r>j$, with
 $B_{jr}(0)=\binom{r-1}{j}$. Let $y_\pm(s)$ be the two local square roots
 of $s$ near $q$, and put $e_\pm(s)=E(y_\pm(s))$. Both branches exist
 since $q\equiv1\bmod3$. Averaging their $j$th powers retains exactly
@@ -161,99 +152,57 @@ $4yW'(y)=L'(x)-W(y)$. At our roots $1/L'(x)=\sqrt{1-x^4}$ takes the
 values $1\mp w$, since its square is $4\mp2w$ and its reduction is $1$.
 The mean of the two values is $1$. Equation~\eqref{mean} now gives $F_0=0$.
 
-\section{Bounds for the rational factors}\label{linear}
+\section{One surviving term at the indices $8m+1$}
 
-Write $h=\max(j,r)$ and $b=\lfloor\log_3 h\rfloor$. When $r>j$,
-the logarithmic derivative of the product in \eqref{factor} at zero is
-a sum of terms $-1/i$ and $9/i$, so $\val(B'_{jr}(0))\ge-b$. When $r\le j$,
-the derivative is $9(-1)^{j+r-1}/(r\binom jr)$, of valuation at least
-$2-2b$. Indeed $\val(r)\le b$ and the number of base-$3$ carries in
-$r+(j-r)=j$ is at most $b$. Together with \eqref{coeff} these logarithmic
-losses prove convergence of $F_1$. For $h\ge12$ every summand belongs
-to $27\Z_3$, since $3^{(h-2)/4}\ge h$ (check $12$ and compare consecutive
-ratios).
-
-We now bound the rational factors at every integer $m\ge r$. As above
-write $h=\max(j,r)$ and $b=\lfloor\log_3 h\rfloor$. For $r\le j$,
+Put $H_{jr}(z)=c_{jr}q^r B_{jr}(z)$. We compare its values at an
+integer $m\ge1$ and at zero. If $r\le j$,
 \[
  B_{jr}(z)=\frac{9(-1)^j}{j!}
     \prod_{i=0}^{r-1}(z-i)\prod_{i=1}^{j-r}(9z+i).
 \]
-The products of consecutive integers are divisible by $r!$ and
-$(j-r)!$. Thus $\val(B_{jr}(m))\ge2-\val\binom jr\ge2-b$.
-For $r>j$ put $d=r-j-1$ and $k=\lfloor d/9\rfloor$. Cancel the factors
-$9z-9i$ for $1\le i\le k$ against the numerator to obtain
-\begin{equation}\label{canceled}
+Since $\val(j!)\le(j-1)/2$ and $\val(c_{jr})\ge\lceil j/2\rceil$,
+the coefficients of $H_{jr}$ are divisible by $27$.
+
+If $r>j$, put $d=r-j-1$ and $k=\lfloor d/9\rfloor$. Canceling
+$9z-9i$ against $z-i$ for $0\le i\le k$ gives
+\[
  B_{jr}(z)=\frac{(-1)^j}{9^k j!}\,
  \frac{\prod_{i=k+1}^{r-1}(z-i)}
       {\prod_{1\le i\le d,\;9\nmid i}(9z-i)}.
-\end{equation}
-Each remaining denominator factor has valuation $\val(i)$ at integer
-$z$. The valuation of the full denominator is therefore
-$\val(j!)+\val(d!)-\val(k!)$. The numerator is divisible by
-$(r-k-1)!$, giving
-\[
- \val(B_{jr}(m))\ge
- \val\binom{r-1}{j}-\val\binom{r-1}{k}\ge-b .
 \]
-The last inequality again counts ternary carries.
+Divide each remaining denominator factor by $3^{\val(i)}$. It becomes
+a linear polynomial with integral coefficients and unit values on
+$\Z_3$. The total power of $3$ removed from the full denominator is
+$\val(j!)+\val(d!)-\val(k!)\le\val((r-1)!)\le(r-2)/2$.
+By \eqref{coeff}, $H_{jr}$ is therefore a quotient of integral
+polynomials whose denominator is a unit on $\Z_3$ and whose numerator
+coefficients have valuation at least $2r/3-(r-2)/2=r/6+1$.
+This is strictly greater than $2$ for $r\ge7$. At $r=5,6$ use
+$\lceil2r/3\rceil-\val((r-1)!)\ge3$, and at $r=3,4$ use
+$\val(c_{jr})\ge r$.
 
-\section{The indices $8m+1$}
-
-Suppose $a=\val(m)\ge3$ and put $P=a+3$. Now truncate
-$F(m)-F_0-mF_1$ at $h<4P$. For $h\ge4P$ one has $b\le h/4$, so
-each term of $F(m)$ has valuation at least $h/2-b\ge P$.
-Equation~\eqref{coeff} puts the corresponding terms of $F_0$ in
-$3^P\Z_3$; the derivative bound of Section~\ref{linear} does the same
-for $mF_1$. For the remaining terms $h<4P<3^a\le m$. In particular
-$a>b$ and $\val(m/i)\ge a-b$ in \eqref{factor}.
-
-For $r>j$, expand the products and inverse products in \eqref{factor}.
-After removing the constant and linear terms, every remaining term has
-at least two factors of valuation $\ge a-b$. For $r\le j$, the prefactor
-already has valuation at least $a+2-2b$ and the product differs from $1$
-by an element of valuation at least $a-b$. Including $c_{jr}q^r$ gives
-respective error bounds
+An integral polynomial quotient with unit denominator takes congruent
+values on congruent arguments. Thus $H_{jr}(m)-H_{jr}(0)\in27m\Z_3$
+in all the cases above. The only remaining pair is $(j,r)=(1,2)$:
 \[
- 2a-2b+\lceil h/2\rceil,\qquad 2a+2-3b+\lceil h/2\rceil.
+ H_{12}(z)=q^2 t_4 w^4(1-z)=\frac{315}{34}(1-z),\qquad
+ -\frac{315}{34}\equiv9\pmod{27}.
 \]
-Both are at least $2a$ because $\lceil h/2\rceil\ge2b$ and
-$\lceil h/2\rceil+2\ge3b$ (check $b=0,1,2$, then use $h\ge3^b$).
-Thus $F_0=0$ and $2a\ge P$ give
-\begin{equation}\label{linearize}
- F(m)\equiv mF_1\pmod{3^{a+3}}\qquad(a\ge3).
-\end{equation}
 
-For the remaining valuations $a\le2$ it suffices to work modulo
-$3^5=243$. In the sum for $F(m)$, all $h\ge20$ give zero modulo $243$
-by the bound $h/2-b\ge h/4$. For $1\le j,r<20$, the coefficient
-$c_{jr}q^r$ clears the powers of $3$ in the constant denominators.
-Indeed the denominator loses at most $\val(j!)$ for $r\le j$. In
-\eqref{canceled} the loss is at most
-$\val(j!)+\val(d!)\le\val((r-1)!)$. Both are at most $\lceil h/2\rceil$.
-After dividing each $9z-i$ by $3^{\val(i)}$, it has the form $A+Bz$
-with $3\nmid A$ and $3\mid B$. Its reciprocal modulo $243$ is the
-polynomial $A^{-1}\sum_{\ell=0}^4(-Bz/A)^\ell$.
-
-With these rules the finite polynomial calculation is
+To compare the full sum at zero with $F(m)$, we may insert the terms
+with $r>m$ modulo $27m$. For $r\le j$ they contain the factor $z-m$
+at $z=m$. For $r>j$ they contain the same factor unless $k\ge m$,
+in which case $r\ge9m+2$ and our bound gives
+$\val(H_{jr}(m))\ge\lceil r/6+1\rceil\ge3+\val(m)$.
+The last inequality holds directly at $m=1$ and follows from
+$\val(m)\le m-1$ for $m\ge2$. These added terms tend to zero with $r$.
+For $r\le m$ the original sum is finite because $j\le2r$. Summing
+and using $F_0=0$ yields
 \[
- 9+\sum_{1\le j,r<20}c_{jr}q^rB_{jr}(z)
-   \equiv 225z+81z^3+81z^4\pmod{243}.
+ F(m)\equiv 9m\pmod{27m}.
 \]
-The accompanying script \texttt{lemniscate-mod243.py} computes the
-polynomial by multiplication, using the rational coefficients $t_i$.
-Its linear coefficient gives $F_1\equiv225\equiv9\bmod27$, since the
-omitted terms with $h\ge20$ have derivatives divisible by $27$ by
-Section~\ref{linear}. Thus $\val(F_1)=2$ and \eqref{linearize} proves
-$\val(F(m))=a+2$ for $a\ge3$.
-
-For $m\ge2$ all the polynomial's terms with $r>m$ vanish at $z=m$. Indeed
-$z-m$ is a numerator factor in the first product for $r\le j$ and in
-\eqref{canceled} for $r>j$, where $k\le1$. Thus
-$F(m)\equiv9m(25+9m^2+9m^3)\bmod243$. The parenthesis is a unit,
-so $\val(F(m))=a+2$ when $a\le2$. For $m=1$, the first two nonconstant coefficients of $W$ give
-$C(1)=-9/8+45(3/100)=9/40$, hence $F(1)=-9/5$.
-Equation~\eqref{norm} now proves the formula for every $m\ge1$.
+Consequently $\val(F(m))=2+\val(m)$, proving the first formula
+by \eqref{norm}.
 
 \section{The indices $8m+5$}
 
@@ -270,41 +219,31 @@ As in Section~2, expand in $E/(1+uy^2)$, now extracting an odd degree:
                \frac{(9m+4+j-r)!}{(9m+4)!}.
 \]
 Here $j\le 2r+1$ for a nonzero summand. The $(j,r)=(1,0)$ term is
-$-(9m+5)/10\equiv1\bmod3$. Write $v=\val$. The coefficient bounds of
-Section~1, and integrality of the valuation after division by $w$, give
+$-(9m+5)/10\equiv1\bmod3$. Write $v=\val$. From the bounds on $e_i$
+and $v(w)=1/2$ we have
 \[
- v(\gamma_{jr})\ge\max\{\lceil r/2\rceil,\lfloor j/2\rfloor\}.
+ v(\gamma_{jr})\ge\max\{2r/3-1/6,\lfloor j/2\rfloor\},
 \]
-We also have $v(\gamma_{jr})\ge\min(r,4)$. In fact
-$v([y^i]E)\ge i/2$ for $i\le8$: the central binomial coefficient
-cancels the factor $3$ in $4i+1$ at $i=5,8$. For $i\ge9$ we have
-$v([y^i]E)\ge9/2$. This follows from $i/4$ when $i\ge18$; in the
-range $9\le i\le17$ the exceptional denominators $45,57,69$ suffice
-to check, using $3\mid\binom{22}{11}$ at $i=11$. Thus products with
-a high-degree factor have valuation at least $4$ after division by $w$,
-and products of low-degree factors have valuation at least $r$.
+where the second bound uses integrality of the valuation.
 
-For $r\le j$, the two numerator products of lengths $r$ and $j-r$
-give $v(D_{jr})\ge-v\binom jr\ge-\lfloor\log_3j\rfloor$.
-For $j\ge4$ this loss is less than $\lfloor j/2\rfloor$. For $j\le2$
-the denominator $j!$ is a unit and every nonleading term has $r\ge1$.
-For $j=3$ and $r\ge2$, the lower bound $\min(r,4)$ suffices.
-When $(j,r)=(3,1)$ the factor $9m+6$ cancels the $3$ in $3!$.
+For $r\le j$ the denominator is $j!$, of valuation at most
+$\lfloor j/2\rfloor$. If $j-r\ge2$, the numerator contains $9m+6$,
+giving one more factor of $3$. If $r\ge j-1$, the valuation of the
+whole term is at least $2r/3-1/6-(j-1)/2\ge(j-2)/6$, positive for
+$j\ge3$. For $j=1,2$ the denominator is a unit, and every nonleading
+term has $r\ge1$.
 
 For $r>j$, put $d=r-j$, $s=\lfloor(d+1)/3\rfloor$ and
 $k=\lfloor(d+4)/9\rfloor$. Of the $d$ denominator factors $9m+4-i$
 ($0\le i<d$), exactly $s$ are multiples of $3$, including $k$ multiples
-of $9$. Cancel these latter factors $9(m-h)$ against the numerator
-for $0\le h<k$. The remaining numerator is divisible by $(r-k)!$,
-and the full denominator has valuation $v(j!)+s+k$. Hence
+of $9$. Cancel those $k$ factors $9(m-h)$ against the numerator
+for $0\le h<k$. The full denominator now has valuation
+$v(j!)+s+k\le(j-1)/2+(4d+7)/9$. The whole term therefore has valuation
+at least
 \[
- v(D_{jr})\ge v((d-k)!)-s-k
- =d/2-s-3k/2-s_3(d-k)/2\ge-2-\lfloor\log_3 d\rfloor ,
+ 2r/3-1/6-(j-1)/2-(4d+7)/9=r/6+d/18-4/9.
 \]
-where $s_3(d-k)\le2(1+\lfloor\log_3 d\rfloor)$ is the ternary digit sum.
-For $r\ge7$, $\lceil r/2\rceil>2+\lfloor\log_3(r-1)\rfloor$
-(check $7\le r\le9$, then the intervals starting at $3^b+1$, $b\ge2$).
-For $r=2,3,4,5,6$ the respective maxima of $v(j!)+s+k$ over
-$1\le j<r$ are $0,1,1,2,3$, each smaller than $\min(r,4)$.
-Thus every term beyond $(1,0)$ is divisible by $3$, proving the result.
+This is positive for $r\ge3$. At $r=2$, $j=1$, the denominator
+$9m+4$ is a unit. Every term beyond $(1,0)$ is therefore divisible
+by $3$, as required.
 \end{document}
