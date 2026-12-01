@@ -1,12 +1,12 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,microtype,booktabs}
+\usepackage{lmodern,amsmath,amssymb,microtype}
 \usepackage[margin=1in]{geometry}
 \newcommand{\val}{v_3}
 \newcommand{\Z}{\mathbf Z}
 \newcommand{\Q}{\mathbf Q}
 \newcommand{\slf}{\operatorname{sl}}
-\title{Unbounded excess in the 3-adic valuations\\of the lemniscatic sine coefficients}
+\title{The 3-adic valuations of the\\lemniscatic sine coefficients}
 \author{}
 \date{}
 \begin{document}
@@ -21,15 +21,18 @@ Write $A_n=\slf^{(n)}(0)$ and normalize $\val(3)=1$. Theorem Le18 of the
 companion manuscript \emph{The Alp\"oge--Claude proof of the Riemann
 hypothesis explained for the Riemann zeta function}, version~2, gives
 $\val(A_n)\ge\lfloor 3n/8\rfloor$ for $n\equiv1\bmod4$.
-The following subsequence explains the excesses seen at $n=1945$ and $5833$.
+The following formula explains the excesses seen at $n=1945$ and $5833$.
 
 \noindent\textbf{Theorem.}
-\emph{For every integer $a\ge0$,}
+\emph{The nonzero derivatives have the following valuations:}
 \[
- \val(A_{1+8\cdot3^a})=3\cdot3^a+a.
+ \val(A_1)=0,\qquad
+ \val(A_{8m+1})=3m+\val(m)\quad(m\ge1),\qquad
+ \val(A_{8m+5})=3m+1\quad(m\ge0).
 \]
-\emph{Thus the excess over the rounded bound is $a$, and the excess over
-$3n/8$ is $a-3/8$.}
+\emph{The excess over the rounded bound is $\val(m)$ at $8m+1$ for
+$m\ge1$ and zero at $8m+5$.} Indeed $A_1=1$, and Lagrange inversion
+gives $A_n=0$ for $n\not\equiv1\bmod4$ since $L(x)/x$ is a series in $x^4$.
 
 \section{A coefficient near two simple roots}
 
@@ -55,7 +58,7 @@ converges on the closed unit disk. For $j,r\ge1$ write
 Indeed a product of total degree $2r$ has valuation at least $r/2$ and
 $j/2$. It contains $w^{2r}=3^r$, so its valuation is integral.
 
-Put $m=3^a$. Lagrange inversion gives
+For each $m\ge1$, Lagrange inversion gives
 \[
  A_{8m+1}=(8m)!\,3^{-m} C(m),\qquad C(m)=[y^{2m}] W(y)^{-8m-1}.
 \]
@@ -65,8 +68,9 @@ this expression and normalize by $9$:
  F(m)=\frac{9 C(m)}{(-u)^m\binom{9m}{m}},\qquad
  \val(A_{8m+1})=3m-2+\val(F(m)).
 \end{equation}
-For the second identity, the base-$3$ digit sums of $m,8m,9m$ are $1,4,1$.
-Legendre's formula gives $\val((8m)!)=4m-2$ and $\val\binom{9m}{m}=2$.
+For the second identity, $(8m)!\binom{9m}{m}=(9m)!/m!$ has valuation
+$4m$ by Legendre's formula since $9m$ and $m$ have the same base-$3$
+digit sum.
 
 \section{Constant and linear terms}
 
@@ -80,8 +84,7 @@ where
        \frac{\binom{9m+j-r}{m-r}}{\binom{9m}{m}}\\
  &=\frac{9(-1)^j}{j!}\,\frac{m!}{(m-r)!}\frac{(9m+j-r)!}{(9m)!}.
 \end{align*}
-The first line shows $\val(B_{jr}(3^a))\ge0$ when $r\le m$. For fixed
-$j,r$, the second line gives a rational function regular at zero. When
+For fixed $j,r$, the second line gives a rational function regular at zero. When
 $r>j$, cancel the factors $m$ and $9m$ before evaluation. The two formulas
 are
 \begin{equation}\label{factor}
@@ -99,8 +102,8 @@ We will use the two sums
  F_1=\sum_{j,r\ge1}c_{jr}q^r B'_{jr}(0).
 \]
 The first converges by \eqref{coeff} and \eqref{factor}. We prove convergence
-of the second in Section~\ref{linear} and show that $F(3^a)$ agrees with
-$F_0+3^aF_1$ to the precision needed for the theorem.
+of the second in Section~\ref{linear}. For $m$ divisible by $27$ we
+will approximate $F(m)$ by $F_0+mF_1$.
 
 \section{The constant vanishes by triplication}
 
@@ -158,7 +161,7 @@ $4yW'(y)=L'(x)-W(y)$. At our roots $1/L'(x)=\sqrt{1-x^4}$ takes the
 values $1\mp w$, since its square is $4\mp2w$ and its reduction is $1$.
 The mean of the two values is $1$. Equation~\eqref{mean} now gives $F_0=0$.
 
-\section{The linear approximation and four finite values}\label{linear}
+\section{Bounds for the rational factors}\label{linear}
 
 Write $h=\max(j,r)$ and $b=\lfloor\log_3 h\rfloor$. When $r>j$,
 the logarithmic derivative of the product in \eqref{factor} at zero is
@@ -170,11 +173,40 @@ losses prove convergence of $F_1$. For $h\ge12$ every summand belongs
 to $27\Z_3$, since $3^{(h-2)/4}\ge h$ (check $12$ and compare consecutive
 ratios).
 
-For $a\ge3$ put $P=a+3$. In $F(m)-F_0-mF_1$ the terms with $h\ge2P$ lie
-in $3^P\Z_3$ by \eqref{coeff}, integrality of $B_{jr}(m)$ for $r\le m$,
-and the derivative bound for $h\ge12$. When $r>m$ the sum for $F(m)$ has
-no term. In the remaining terms $h<2P<3^a$, so $r\le m$, $a>b$ and every
-$m/i$ in \eqref{factor} has valuation at least $a-b$.
+We now bound the rational factors at every integer $m\ge r$. As above
+write $h=\max(j,r)$ and $b=\lfloor\log_3 h\rfloor$. For $r\le j$,
+\[
+ B_{jr}(z)=\frac{9(-1)^j}{j!}
+    \prod_{i=0}^{r-1}(z-i)\prod_{i=1}^{j-r}(9z+i).
+\]
+The products of consecutive integers are divisible by $r!$ and
+$(j-r)!$. Thus $\val(B_{jr}(m))\ge2-\val\binom jr\ge2-b$.
+For $r>j$ put $d=r-j-1$ and $k=\lfloor d/9\rfloor$. Cancel the factors
+$9z-9i$ for $1\le i\le k$ against the numerator to obtain
+\begin{equation}\label{canceled}
+ B_{jr}(z)=\frac{(-1)^j}{9^k j!}\,
+ \frac{\prod_{i=k+1}^{r-1}(z-i)}
+      {\prod_{1\le i\le d,\;9\nmid i}(9z-i)}.
+\end{equation}
+Each remaining denominator factor has valuation $\val(i)$ at integer
+$z$. The valuation of the full denominator is therefore
+$\val(j!)+\val(d!)-\val(k!)$. The numerator is divisible by
+$(r-k-1)!$, giving
+\[
+ \val(B_{jr}(m))\ge
+ \val\binom{r-1}{j}-\val\binom{r-1}{k}\ge-b .
+\]
+The last inequality again counts ternary carries.
+
+\section{The indices $8m+1$}
+
+Suppose $a=\val(m)\ge3$ and put $P=a+3$. Now truncate
+$F(m)-F_0-mF_1$ at $h<4P$. For $h\ge4P$ one has $b\le h/4$, so
+each term of $F(m)$ has valuation at least $h/2-b\ge P$.
+Equation~\eqref{coeff} puts the corresponding terms of $F_0$ in
+$3^P\Z_3$; the derivative bound of Section~\ref{linear} does the same
+for $mF_1$. For the remaining terms $h<4P<3^a\le m$. In particular
+$a>b$ and $\val(m/i)\ge a-b$ in \eqref{factor}.
 
 For $r>j$, expand the products and inverse products in \eqref{factor}.
 After removing the constant and linear terms, every remaining term has
@@ -187,51 +219,92 @@ respective error bounds
 \]
 Both are at least $2a$ because $\lceil h/2\rceil\ge2b$ and
 $\lceil h/2\rceil+2\ge3b$ (check $b=0,1,2$, then use $h\ge3^b$).
-Since $F_0=0$ and $2a\ge P$, we have proved
+Thus $F_0=0$ and $2a\ge P$ give
 \begin{equation}\label{linearize}
- F(3^a)\equiv3^aF_1\pmod {3^{a+3}}\qquad(a\ge3).
+ F(m)\equiv mF_1\pmod{3^{a+3}}\qquad(a\ge3).
 \end{equation}
 
-It remains to obtain the valuation of $F_1$ from one value in
-\eqref{linearize}. We include the three initial cases in the same
-calculation. Differentiation after $x=\slf(z)$ acts by
-$D=\sqrt{1-x^4}\,d/dx$. Since
+For the remaining valuations $a\le2$ it suffices to work modulo
+$3^5=243$. In the sum for $F(m)$, all $h\ge20$ give zero modulo $243$
+by the bound $h/2-b\ge h/4$. For $1\le j,r<20$, the coefficient
+$c_{jr}q^r$ clears the powers of $3$ in the constant denominators.
+Indeed the denominator loses at most $\val(j!)$ for $r\le j$. In
+\eqref{canceled} the loss is at most
+$\val(j!)+\val(d!)\le\val((r-1)!)$. Both are at most $\lceil h/2\rceil$.
+After dividing each $9z-i$ by $3^{\val(i)}$, it has the form $A+Bz$
+with $3\nmid A$ and $3\mid B$. Its reciprocal modulo $243$ is the
+polynomial $A^{-1}\sum_{\ell=0}^4(-Bz/A)^\ell$.
+
+With these rules the finite polynomial calculation is
 \[
- D^2 x^k=k(k-1)x^{k-2}-k(k+1)x^{k+2},
+ 9+\sum_{1\le j,r<20}c_{jr}q^rB_{jr}(z)
+   \equiv 225z+81z^3+81z^4\pmod{243}.
 \]
-$A_{8m+1}$ is the coefficient of $x$ in $(D^2)^{4m}x$. The table records
-this coefficient modulo $3^{e+1}$ in units of $3^e$.
-\begin{center}
-\begin{tabular}{rrrrr}
-\toprule
-$a$ & $n$ & steps $4m$ & $e$ & $A_n/3^e\bmod3$\\
-\midrule
-0 & 9 & 4 & 3 & 1\\
-1 & 25 & 12 & 10 & 1\\
-2 & 73 & 36 & 29 & 1\\
-3 & 217 & 108 & 84 & 1\\
-\bottomrule
-\end{tabular}
-\end{center}
-For reproducibility, the following Python code verifies all four residues
-in one pass. Working modulo $3^{85}$ suffices for every row.
-\begin{verbatim}
-M = 3**85
-p = [0, 1]
-for step in range(1, 109):
-    q = [0] * (len(p) + 2)
-    for k, t in enumerate(p):
-        if k >= 2:
-            q[k-2] += k*(k-1)*t
-        q[k+2] -= k*(k+1)*t
-    p = [t % M for t in q]
-    for s, e in [(4, 3), (12, 10), (36, 29), (108, 84)]:
-        if step == s:
-            assert p[1] % 3**(e+1) == 3**e
-\end{verbatim}
-For $a=3$, \eqref{norm} and the last row give $\val(F(27))=84-81+2=5$.
-Equation~\eqref{linearize} modulo $3^6$ then forces $\val(F_1)=2$.
-For every $a\ge3$ the same congruence now gives $\val(F(3^a))=a+2$.
-Substitution in \eqref{norm} proves the theorem, with $a=0,1,2$ supplied
-by the first three rows.
+The accompanying script \texttt{lemniscate-mod243.py} computes the
+polynomial by multiplication, using the rational coefficients $t_i$.
+Its linear coefficient gives $F_1\equiv225\equiv9\bmod27$, since the
+omitted terms with $h\ge20$ have derivatives divisible by $27$ by
+Section~\ref{linear}. Thus $\val(F_1)=2$ and \eqref{linearize} proves
+$\val(F(m))=a+2$ for $a\ge3$.
+
+For $m\ge2$ all the polynomial's terms with $r>m$ vanish at $z=m$. Indeed
+$z-m$ is a numerator factor in the first product for $r\le j$ and in
+\eqref{canceled} for $r>j$, where $k\le1$. Thus
+$F(m)\equiv9m(25+9m^2+9m^3)\bmod243$. The parenthesis is a unit,
+so $\val(F(m))=a+2$ when $a\le2$. For $m=1$, the first two nonconstant coefficients of $W$ give
+$C(1)=-9/8+45(3/100)=9/40$, hence $F(1)=-9/5$.
+Equation~\eqref{norm} now proves the formula for every $m\ge1$.
+
+\section{The indices $8m+5$}
+
+Let $m\ge0$. Put $C=[y^{2m+1}]W(y)^{-8m-5}$ and
+$G=C/(w(-u)^m\binom{9m+4}{m})$. Lagrange inversion gives
+$A_{8m+5}=(8m+4)!\,3^{-m}C/w$. Since $(9m+4)!/m!$ has valuation
+$4m+1$, we have $\val(A_{8m+5})=3m+1+\val(G)$. We show $G\equiv1\bmod3$.
+
+As in Section~2, expand in $E/(1+uy^2)$, now extracting an odd degree:
+\[
+ G=\sum_{\substack{j\ge1\\0\le r\le m}}\gamma_{jr}q^r D_{jr},\qquad
+ \gamma_{jr}=[y^{2r+1}]E^j/w,\quad
+ D_{jr}=\frac{(-1)^j}{j!}\frac{m!}{(m-r)!}
+               \frac{(9m+4+j-r)!}{(9m+4)!}.
+\]
+Here $j\le 2r+1$ for a nonzero summand. The $(j,r)=(1,0)$ term is
+$-(9m+5)/10\equiv1\bmod3$. Write $v=\val$. The coefficient bounds of
+Section~1, and integrality of the valuation after division by $w$, give
+\[
+ v(\gamma_{jr})\ge\max\{\lceil r/2\rceil,\lfloor j/2\rfloor\}.
+\]
+We also have $v(\gamma_{jr})\ge\min(r,4)$. In fact
+$v([y^i]E)\ge i/2$ for $i\le8$: the central binomial coefficient
+cancels the factor $3$ in $4i+1$ at $i=5,8$. For $i\ge9$ we have
+$v([y^i]E)\ge9/2$. This follows from $i/4$ when $i\ge18$; in the
+range $9\le i\le17$ the exceptional denominators $45,57,69$ suffice
+to check, using $3\mid\binom{22}{11}$ at $i=11$. Thus products with
+a high-degree factor have valuation at least $4$ after division by $w$,
+and products of low-degree factors have valuation at least $r$.
+
+For $r\le j$, the two numerator products of lengths $r$ and $j-r$
+give $v(D_{jr})\ge-v\binom jr\ge-\lfloor\log_3j\rfloor$.
+For $j\ge4$ this loss is less than $\lfloor j/2\rfloor$. For $j\le2$
+the denominator $j!$ is a unit and every nonleading term has $r\ge1$.
+For $j=3$ and $r\ge2$, the lower bound $\min(r,4)$ suffices.
+When $(j,r)=(3,1)$ the factor $9m+6$ cancels the $3$ in $3!$.
+
+For $r>j$, put $d=r-j$, $s=\lfloor(d+1)/3\rfloor$ and
+$k=\lfloor(d+4)/9\rfloor$. Of the $d$ denominator factors $9m+4-i$
+($0\le i<d$), exactly $s$ are multiples of $3$, including $k$ multiples
+of $9$. Cancel these latter factors $9(m-h)$ against the numerator
+for $0\le h<k$. The remaining numerator is divisible by $(r-k)!$,
+and the full denominator has valuation $v(j!)+s+k$. Hence
+\[
+ v(D_{jr})\ge v((d-k)!)-s-k
+ =d/2-s-3k/2-s_3(d-k)/2\ge-2-\lfloor\log_3 d\rfloor ,
+\]
+where $s_3(d-k)\le2(1+\lfloor\log_3 d\rfloor)$ is the ternary digit sum.
+For $r\ge7$, $\lceil r/2\rceil>2+\lfloor\log_3(r-1)\rfloor$
+(check $7\le r\le9$, then the intervals starting at $3^b+1$, $b\ge2$).
+For $r=2,3,4,5,6$ the respective maxima of $v(j!)+s+k$ over
+$1\le j<r$ are $0,1,1,2,3$, each smaller than $\min(r,4)$.
+Thus every term beyond $(1,0)$ is divisible by $3$, proving the result.
 \end{document}
