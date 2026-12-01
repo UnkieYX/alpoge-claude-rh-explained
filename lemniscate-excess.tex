@@ -1,249 +1,241 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
 \usepackage[margin=1in]{geometry}
-\newcommand{\val}{v_3}
-\newcommand{\Z}{\mathbf Z}
-\newcommand{\Q}{\mathbf Q}
 \newcommand{\slf}{\operatorname{sl}}
-\title{The 3-adic valuations of the\\lemniscatic sine coefficients}
-\author{}
-\date{}
+\newcommand{\val}{v_p}
+\newcommand{\Z}{\mathbf Z}
+\title{The lemniscatic sine coefficients at inert primes}
+\author{}\date{}
 \begin{document}
 \maketitle
-\vspace{-2em}
+Let $A_n=\slf^{(n)}(0)$, where $\slf$ is inverse at zero to
+$\int_0^x(1-t^4)^{-1/2}\,dt$. These are the integers $k_j=A_{4j+1}$
+in Hurwitz's \emph{\"Uber die Entwicklungskoeffizienten der lemniskatischen
+Funktionen}, Math. Ann. \textbf{51} (1899), 196--226, \S3, (10)--(14).
+Carlitz uses $\beta_{4j+1}$ for the same derivatives in \emph{Some
+arithmetic properties of the lemniscate coefficients}, Math. Nachr.
+\textbf{22} (1960), 237--249, (1.1)--(1.2).
+Fix a prime $p\equiv3\bmod4$, and put $q=p^2$.
+Theorem Le18 of \emph{The Alp\"oge--Claude proof of the Riemann
+hypothesis explained for the Riemann zeta function}, version~2,
+gives $\val(A_n)\ge
+\lfloor np/(q-1)\rfloor$. We determine the excess in the residue class $1$.
 
-The lemniscatic sine $\slf$ is the compositional inverse at the origin of
+\noindent\textbf{Theorem.} \emph{For every $m\ge1$,}
 \[
- L(x)=\int_0^x \frac{dt}{\sqrt{1-t^4}} .
+ \val(A_{(q-1)m+1})=pm+\val(m).
 \]
-Write $A_n=\slf^{(n)}(0)$ and normalize $\val(3)=1$. Theorem Le18 of the
-companion manuscript \emph{The Alp\"oge--Claude proof of the Riemann
-hypothesis explained for the Riemann zeta function}, version~2, gives
-$\val(A_n)\ge\lfloor 3n/8\rfloor$ for $n\equiv1\bmod4$.
-The following formula explains the excesses seen at $n=1945$ and $5833$.
-
-\noindent\textbf{Theorem.}
-\emph{The nonzero derivatives have the following valuations:}
+\emph{More precisely, with $P(m)=(qm)!/(p^m m!)$,}
 \[
- \val(A_1)=0,\qquad
- \val(A_{8m+1})=3m+\val(m)\quad(m\ge1),\qquad
- \val(A_{8m+5})=3m+1\quad(m\ge0).
+ A_{(q-1)m+1}/P(m)\equiv m\pmod{pm\Z_p}.
 \]
-\emph{The excess over the rounded bound is $\val(m)$ at $8m+1$ for
-$m\ge1$ and zero at $8m+5$.} Indeed $A_1=1$, and Lagrange inversion
-gives $A_n=0$ for $n\not\equiv1\bmod4$ since $L(x)/x$ is a series in $x^4$.
-
-\section{A coefficient near two simple roots}
-
-Work in $\Q_3(w)$ with $w^2=3$. Set
+For the other nonzero residue classes see (\ref{other}).
+At $p=3$ the two results determine every nonzero derivative:
 \[
- t_k=\frac{\binom{2k}{k}}{4^k(4k+1)},\qquad W(y)=\sum_{k\ge0}t_kw^ky^k.
+ A_1=1,\quad v_3(A_{8m+1})=3m+v_3(m)\quad(m\ge1),\qquad
+ v_3(A_{8m+5})=3m+1\quad(m\ge0).
 \]
-Expanding the integrand gives $W(x^4/w)=L(x)/x$. The terms of degrees
-$0$ and $2$ are units. Separate them by writing
+The indices $1945$ and $5833$ correspond to $m=3^5$ and $3^6$.
+The remaining derivatives vanish since $\slf(iz)=i\slf(z)$.
+
+\section{Lagrange inversion in the height-two coordinate}
+Write
 \[
- W(y)=1+uy^2+E(y),\qquad u=1/8,\qquad q=-1/u=-8 .
+ L(X)=\sum_{e\ge0}(-1)^e X^{q^e}/p^e,\qquad
+ U(X)=\slf(L(X))=\sum_{j\ge1} b_jX^j.
 \]
-Write $e_i=[y^i]E$. We have $\val(e_i)\ge i/3$ and
-$\val(e_i)\ge1/2$ for each nonzero coefficient. For $i\ge30$ use
-$3^{i/6}\ge4i+1$, by comparing consecutive ratios starting at $30$.
-For $1\le i<30$, $i\ne2$, the only cases with
-$6\val(4i+1)>i$ are $i=5,11,20$. In each case the last ternary digit
-is $2$, so $3\mid\binom{2i}{i}$, which supplies the required factor.
-In particular $E$ converges on the closed unit disk. For $j,r\ge1$ put
-\begin{equation}\label{coeff}
- c_{jr}=[y^{2r}]E^j,\qquad
- \val(c_{jr})\ge \left\lceil\max(2r/3,j/2)\right\rceil .
-\end{equation}
-The valuation is integral since every monomial contains $w^{2r}=3^r$.
-For $r=3,4$ we also have $\val(c_{jr})\ge r$: for $i\le8$ every
-nonzero $e_i$ has valuation at least $i/2$, as the central binomial
-coefficient cancels the factor of $3$ in $4i+1$ at $i=5,8$.
-
-For each $m\ge1$, Lagrange inversion gives
+Corollary Le16 of the companion manuscript gives $b_j\in\Z_{(p)}$,
+$b_1=1$, and identifies $U$ with a strict isomorphism of the formal
+group of $L$ with that of the lemniscate. Choose $\rho^{q-1}=p$ and set
+$s=(X/\rho)^{q-1}$. Then $L(X)/X=W(s)=1-s+E(s)$, where
 \[
- A_{8m+1}=(8m)!\,3^{-m} C(m),\qquad C(m)=[y^{2m}] W(y)^{-8m-1}.
+ E(s)=\sum_{e\ge2}(-1)^e p^{l_e-e}s^{l_e},\qquad
+ l_e=(q^e-1)/(q-1).
 \]
-The expression with $E=0$ gives $(-u)^m\binom{9m}{m}$. Divide by
-this expression and normalize by $9$:
-\begin{equation}\label{norm}
- F(m)=\frac{9 C(m)}{(-u)^m\binom{9m}{m}},\qquad
- \val(A_{8m+1})=3m-2+\val(F(m)).
-\end{equation}
-For the second identity, $(8m)!\binom{9m}{m}=(9m)!/m!$ has valuation
-$4m$ by Legendre's formula since $9m$ and $m$ have the same base-$3$
-digit sum.
-
-\section{Expansion at the constant term}
-
-Expanding in $E/(1+uy^2)$ and extracting the coefficient of $y^{2m}$ gives
+Since $l_e\ge 5e$ for $e\ge2$ and $q\ge9$, each coefficient of
+$s^r$ in $E$ has valuation at least $4r/5$; $E$ starts in degree $q+1$.
+Put
 \[
- F(m)=9+\sum_{\substack{j\ge1\\1\le r\le m}} c_{jr}q^r B_{jr}(m),
+ J(s)=\sum_{k\ge0}(1+(q-1)k)b_{1+(q-1)k}p^k s^k,\qquad
+ c_{hr}=[s^r]J(s)E(s)^h.
 \]
-where
-\begin{align*}
- B_{jr}(m)&=9(-1)^j\binom{8m+j}{j}
-       \frac{\binom{9m+j-r}{m-r}}{\binom{9m}{m}}\\
- &=\frac{9(-1)^j}{j!}\,\frac{m!}{(m-r)!}\frac{(9m+j-r)!}{(9m)!}.
-\end{align*}
-For fixed $j,r$ this factorial ratio is a rational function of $m$.
-It is regular at zero: when $r>j$, cancel the factors $m$ and $9m$.
-The remaining factorials at zero give
+Then $\val(c_{hr})\ge4r/5$, and $r\ge(q+1)h$ whenever $c_{hr}\ne0$.
+The constant term of $J$ is $1$.
+
+For $m\ge1$, put $n=(q-1)m+1$. Lagrange inversion for $U\circ L^{-1}$
+gives
 \[
- B_{jr}(0)=\begin{cases}\binom{r-1}{j}& r>j,\\0&r\le j.\end{cases}
+ \frac{A_n}{P(m)}=\frac{[s^m]J(s)W(s)^{-n}}{\binom{qm}{m}}
+    =\sum_{h\ge0,\,0\le r\le m} c_{hr}B_{hr}(m),\qquad
+ B_{hr}(m)=\frac{(-1)^h}{h!}\frac{m!}{(m-r)!}
+                    \frac{(qm+h-r)!}{(qm)!}.
 \]
-The sum $F_0=9+\sum_{j,r\ge1}c_{jr}q^r B_{jr}(0)$ converges by
-\eqref{coeff}.
+Indeed the terms of $U'(X)$ with exponent divisible by $q-1$ give
+$J(s)$, and we expand $W^{-n}$ about $1-s$. Each sum here is finite.
+For $(h,r)=(0,0)$ the summand is $1$. Otherwise $r>h$ for every
+nonzero summand. We now regard $B_{hr}$ as a rational function.
 
-\section{The constant vanishes by triplication}
-
-The sum $F_0-9$ contains only $r>j$, with
-$B_{jr}(0)=\binom{r-1}{j}$. Let $y_\pm(s)$ be the two local square roots
-of $s$ near $q$, and put $e_\pm(s)=E(y_\pm(s))$. Both branches exist
-since $q\equiv1\bmod3$. Averaging their $j$th powers retains exactly
-$\sum_r c_{jr}s^r$. Consequently, for $j\ge1$,
+\section{The constant term is a trace of torsion points}
+Canceling $z$ against $qz$ at zero gives
+$B_{hr}(0)=q^{-1}\binom{r-1}{h}$ when $r>h$. Hence the constant obtained
+by summing all these continued terms is
 \[
- \sum_{r>j}c_{jr}q^r\binom{r-1}{j}
- =\operatorname{mean}_{\pm}\frac{q^{j+1}}{j!}
- \left(\frac{d}{ds}\right)^j\!
- \left.\left(\frac{e_\pm(s)^j}{s}\right)\right|_{s=q}.
+ F_0=1+q^{-1}\sum_{r\ge1,h\ge0} c_{hr}\binom{r-1}{h}.
 \]
-Indeed the indicated derivative on $s^{r-1}$ supplies $\binom{r-1}{j}$
-after division by $j!$, and $E^j$ has zero constant term. For $j=0$ the
-right side is $1$.
-
-For a local series $e$ and $f(s)=1/s$, Lagrange inversion in a variable
-$t$ gives
+The coefficient estimates give convergence. The sum can be evaluated
+at the unique zero $S\equiv1\pmod p$ of $W$. In fact
 \[
- \sum_{j\ge0}\frac{t^j}{j!}
- \left(\frac{d}{ds}\right)^j [f(s)e(s)^j]_{s=q}
- =\frac{f(S)}{1-te'(S)},\qquad S=q+t e(S).
+ q F_0=q-1+\frac{J(S)}{S(1-E'(S))},\qquad S=1+E(S).
 \]
-For example, take the residue of $f(q+h)/(h-te(q+h))$, expanding first
-in $t$ for the left side and using the simple zero at $h=S-q$ for the
-right side. For $e=e_\pm$ the identity can be evaluated at the unit $t=q$.
-The Taylor coefficients of $1/s$ and $y_\pm(s)$ at $q$ are integral
-(for the square roots, compare coefficients of $y_\pm^2=s$ and divide by
-the unit $2y_\pm(q)$). The coefficients of $e_\pm$ lie in $w\Z_3[w]$.
-Hence the $j$th term is divisible by $w^j$, and $S=q+t e_\pm(S)$ has a
-unique solution reducing to $q$ modulo $w$ by contraction.
+To see this, extract the $h$th Taylor coefficient about $s=1$ of
+$J(s)E(s)^h/s$ and sum over $h\ge0$. Its $s^{r-1}$ term contributes
+$c_{hr}\binom{r-1}{h}$. The extra constant $c_{00}=1$ accounts for
+the $q-1$. Lagrange inversion, equivalently the residue at
+$v=S-1$ of $J(1+v)/((1+v)(v-E(1+v)))$, gives the displayed quotient.
+Formally one may first replace $E$ by $tE$, expand in $t$ and then set
+$t=1$: all Taylor coefficients of $E$ at $1$ are divisible by $p$,
+and all those of $J$ and $1/s$ are integral there.
 
-Put $y=y_\pm(S)$ on each branch. Then $S=q(1+e_\pm(S))$ gives $W(y)=0$,
-and $1-qe'_\pm(S)=-qW'(y)/(2y)$. Restoring the $j=0$ term yields
-\begin{equation}\label{mean}
- F_0=8+\operatorname{mean}_{\pm}\frac{q}{S(1-qe'_\pm(S))}
-     =8-\operatorname{mean}_{\pm}\frac{2}{yW'(y)} .
-\end{equation}
-To evaluate these two derivatives, consider the rational triplication map
+Let $X$ run through the $q-1$ roots of $(X/\rho)^{q-1}=S$. Their
+average of $U'(X)$ is $J(S)$. At these roots
 \[
- R(x)=\frac{x(3-6x^4-x^8)}{1+6x^4-3x^8}.
+ L'(X)=(q-1)S W'(S)=-(q-1)S(1-E'(S)).
 \]
-Direct multiplication verifies
-$(1-x^4)R'(x)^2=9(1-R(x)^4)$. Choosing the sign by $R'(0)=3$ and
-integrating gives $L(R(x))=3L(x)$. This power series identity holds
-throughout $\val(x)>0$, where the denominator of $R$ is a unit. For
-$x^4=-3\pm2w$ it gives $L(x)=0$. Thus $y=x^4/w=-w\pm2$ are the two
-roots in \eqref{mean}, as they reduce to the two distinct square roots of
-$q$ modulo $w$.
-
-Differentiating $W(y)=L(x)/x$, with $x^4=wy$, gives
-$4yW'(y)=L'(x)-W(y)$. At our roots $1/L'(x)=\sqrt{1-x^4}$ takes the
-values $1\mp w$, since its square is $4\mp2w$ and its reduction is $1$.
-The mean of the two values is $1$. Equation~\eqref{mean} now gives $F_0=0$.
-
-\section{One surviving term at the indices $8m+1$}
-
-Put $H_{jr}(z)=c_{jr}q^r B_{jr}(z)$. We compare its values at an
-integer $m\ge1$ and at zero. If $r\le j$,
+They are nonzero $p$-torsion in the group of $L$. Indeed $L(X)=0$,
+$\val(X)=1/(q-1)$, and its integral endomorphism
+$[p](X)=pX+O(X^2)$ has strictly larger valuation at $X$.
+Since $L([p](X))=pL(X)$ and $L$ has no nonzero zero of valuation
+greater than $1/(q-1)$ (its linear term dominates there), $[p](X)=0$.
+Under $U$ the $q-1$ distinct roots therefore give all the nonzero
+$p$-torsion points of the elliptic curve $Y^2=1-X_0^4$, with
+origin $(0,1)$. Their coordinates are
+$X_0=U(X)$, $Y=U'(X)/L'(X)$, by the formal differential
+identity for $\slf$; both sides converge at these $X$, and
+$L'(X)\equiv1\pmod p$. It follows that
 \[
- B_{jr}(z)=\frac{9(-1)^j}{j!}
-    \prod_{i=0}^{r-1}(z-i)\prod_{i=1}^{j-r}(9z+i).
+ q F_0=q-1-\!\!\sum_{P\in E[p]\setminus\{0\}} Y(P).
 \]
-Since $\val(j!)\le(j-1)/2$ and $\val(c_{jr})\ge\lceil j/2\rceil$,
-the coefficients of $H_{jr}$ are divisible by $27$.
 
-If $r>j$, put $d=r-j-1$ and $k=\lfloor d/9\rfloor$. Canceling
-$9z-9i$ against $z-i$ for $0\le i\le k$ gives
+We compute the algebraic trace on the complex torus of the curve,
+with $X_0(z)=\slf(z)$, $Y(z)=\slf'(z)$. The poles of $X_0$
+are simple and are points of order $2$: on the smooth quartic
+the two points at infinity are simple poles, and the group inverse
+$(X_0,Y)\mapsto(-X_0,Y)$ fixes them (use coordinates $1/X_0$
+and $Y/X_0^2$). Thus
 \[
- B_{jr}(z)=\frac{(-1)^j}{9^k j!}\,
+ \sum_{P\in E[p]} X_0(z+P)=pX_0(pz).
+\]
+Indeed above each pole $D$ there is exactly one $P$ with $z+P=D$,
+since $pD=D$. Both sides have the same simple principal part there.
+Their difference is a constant elliptic function and is odd, hence zero.
+Differentiating at $z=0$ gives $\sum_{P\in E[p]}Y(P)=p^2=q$.
+Since $Y(0)=1$, this proves $F_0=0$.
+
+\section{The only term visible modulo $p$}
+For $r>h$, put $d=r-h-1$ and $k=\lfloor d/q\rfloor$. Cancel the
+factors $qz-qi$ for $0\le i\le k$ to write
+\[
+ B_{hr}(z)=\frac{(-1)^h}{q^{k+1}h!}
  \frac{\prod_{i=k+1}^{r-1}(z-i)}
-      {\prod_{1\le i\le d,\;9\nmid i}(9z-i)}.
+ {\prod_{1\le i\le d,\ q\nmid i}(qz-i)}.
 \]
-Divide each remaining denominator factor by $3^{\val(i)}$. It becomes
-a linear polynomial with integral coefficients and unit values on
-$\Z_3$. The total power of $3$ removed from the full denominator is
-$\val(j!)+\val(d!)-\val(k!)\le\val((r-1)!)\le(r-2)/2$.
-By \eqref{coeff}, $H_{jr}$ is therefore a quotient of integral
-polynomials whose denominator is a unit on $\Z_3$ and whose numerator
-coefficients have valuation at least $2r/3-(r-2)/2=r/6+1$.
-This is strictly greater than $2$ for $r\ge7$. At $r=5,6$ use
-$\lceil2r/3\rceil-\val((r-1)!)\ge3$, and at $r=3,4$ use
-$\val(c_{jr})\ge r$.
-
-An integral polynomial quotient with unit denominator takes congruent
-values on congruent arguments. Thus $H_{jr}(m)-H_{jr}(0)\in27m\Z_3$
-in all the cases above. The only remaining pair is $(j,r)=(1,2)$:
+Each denominator factor divided by $p^{\val(i)}$ is integral and a
+unit at every $z\in\Z_p$. After this normalization the scalar
+denominator has valuation
 \[
- H_{12}(z)=q^2 t_4 w^4(1-z)=\frac{315}{34}(1-z),\qquad
- -\frac{315}{34}\equiv9\pmod{27}.
+ 2+\val(h!)+\val(d!)-\val(k!)\le 2+\val((r-1)!).
 \]
-
-To compare the full sum at zero with $F(m)$, we may insert the terms
-with $r>m$ modulo $27m$. For $r\le j$ they contain the factor $z-m$
-at $z=m$. For $r>j$ they contain the same factor unless $k\ge m$,
-in which case $r\ge9m+2$ and our bound gives
-$\val(H_{jr}(m))\ge\lceil r/6+1\rceil\ge3+\val(m)$.
-The last inequality holds directly at $m=1$ and follows from
-$\val(m)\le m-1$ for $m\ge2$. These added terms tend to zero with $r$.
-For $r\le m$ the original sum is finite because $j\le2r$. Summing
-and using $F_0=0$ yields
+For $r\ge2$, $\val((r-1)!)\le(r-2)/2$. Thus $c_{hr}B_{hr}$ has numerator coefficients of valuation
+at least $3r/10-1$. This is positive for $r\ge4$. At $r=3$
+only $h=0$ occurs, and the factor $p^3$ in $c_{03}$ exceeds the
+denominator loss $2+\val(2!)=2$. At $r=1$ the numerator contains
+$qb_qp$ and the loss is $2$. All these terms are $p$ times integral
+rational functions with unit denominators and thus change by a multiple of
+$pm$ between $0$ and $m$. Only $r=2$, $h=0$, remains:
 \[
- F(m)\equiv 9m\pmod{27m}.
+ c_{02}B_{02}(z)=(2q-1)b_{2q-1}\frac{z-1}{qz-1}.
 \]
-Consequently $\val(F(m))=2+\val(m)$, proving the first formula
-by \eqref{norm}.
+From $F_0=0$, this term at zero and the constant $1$ give
+$b_{2q-1}\equiv1\pmod p$. Its value at $m$ minus its value at zero
+is congruent to $m$ modulo $pm$.
 
-\section{The indices $8m+5$}
+It remains to justify inserting the terms with $r>m$ at $z=m$.
+They vanish unless $k\ge m$, in which case $r\ge qm+h+1\ge qm+1$ and
+$3r/10-1\ge\val(m)+1$, since $q\ge9$ and $\val(m)\le m-1$.
+They also tend uniformly to zero with $r$. Summing and using $F_0=0$
+gives the stated congruence. Legendre's formula gives
+$\val(P(m))=pm$, since $qm$ and $m$ have the same base-$p$ digit sum.
 
-Let $m\ge0$. Put $C=[y^{2m+1}]W(y)^{-8m-5}$ and
-$G=C/(w(-u)^m\binom{9m+4}{m})$. Lagrange inversion gives
-$A_{8m+5}=(8m+4)!\,3^{-m}C/w$. Since $(9m+4)!/m!$ has valuation
-$4m+1$, we have $\val(A_{8m+5})=3m+1+\val(G)$. We show $G\equiv1\bmod3$.
-
-As in Section~2, expand in $E/(1+uy^2)$, now extracting an odd degree:
+\section{The other residue classes}
+Suppose $5\le a<q-1$ and $a\equiv1\pmod4$. Then for all $m\ge0$
+\begin{equation}\label{other}
+ \frac{A_{(q-1)m+a}}{p^{pm+\val((a-1)!)}}\equiv
+ \frac{A_a}{p^{\val((a-1)!)}}\pmod p .
+\end{equation}
+Put $P_a(m)=(qm+a-1)!/(p^m m!)$. Replace $J$ in Section~1 by
 \[
- G=\sum_{\substack{j\ge1\\0\le r\le m}}\gamma_{jr}q^r D_{jr},\qquad
- \gamma_{jr}=[y^{2r+1}]E^j/w,\quad
- D_{jr}=\frac{(-1)^j}{j!}\frac{m!}{(m-r)!}
-               \frac{(9m+4+j-r)!}{(9m+4)!}.
+ J_a(s)=\sum_{k\ge0}(a+(q-1)k)b_{a+(q-1)k}p^k s^k.
 \]
-Here $j\le 2r+1$ for a nonzero summand. The $(j,r)=(1,0)$ term is
-$-(9m+5)/10\equiv1\bmod3$. Write $v=\val$. From the bounds on $e_i$
-and $v(w)=1/2$ we have
+The same coefficient extraction gives $A_{(q-1)m+a}/P_a(m)$
+as a finite sum indexed by $r\le m$, with summands
 \[
- v(\gamma_{jr})\ge\max\{2r/3-1/6,\lfloor j/2\rfloor\},
+ [s^r]J_a(s)E(s)^h\,
+ \frac{(-1)^h}{h!}\frac{m!}{(m-r)!}
+ \frac{(qm+a-1+h-r)!}{(qm+a-1)!}.
 \]
-where the second bound uses integrality of the valuation.
-
-For $r\le j$ the denominator is $j!$, of valuation at most
-$\lfloor j/2\rfloor$. If $j-r\ge2$, the numerator contains $9m+6$,
-giving one more factor of $3$. If $r\ge j-1$, the valuation of the
-whole term is at least $2r/3-1/6-(j-1)/2\ge(j-2)/6$, positive for
-$j\ge3$. For $j=1,2$ the denominator is a unit, and every nonleading
-term has $r\ge1$.
-
-For $r>j$, put $d=r-j$, $s=\lfloor(d+1)/3\rfloor$ and
-$k=\lfloor(d+4)/9\rfloor$. Of the $d$ denominator factors $9m+4-i$
-($0\le i<d$), exactly $s$ are multiples of $3$, including $k$ multiples
-of $9$. Cancel those $k$ factors $9(m-h)$ against the numerator
-for $0\le h<k$. The full denominator now has valuation
-$v(j!)+s+k\le(j-1)/2+(4d+7)/9$. The whole term therefore has valuation
-at least
+The $(0,0)$ term is $a b_a=A_a/(a-1)!$, since $L(X)=X+O(X^q)$.
+We show that all the other terms are divisible by $p$. Among the
+$r-h$ denominator factors $qm+a-1-i$ there are at most
+$\lceil r/p\rceil$ multiples of $p$, including at most
+$\lceil r/q\rceil$ multiples of $q$. Each factor of the latter type
+$q(m-j)$ cancels against $m-j$ in the numerator, since $a-1<q$
+and $0\le j<r\le m$. Thus after this cancellation the denominator
+loss is at most $\val(h!)+\lceil r/p\rceil+\lceil r/q\rceil$.
+The coefficient bound is still $4r/5$, with $h\le r/10$, so the
+valuation of the summand is at least
 \[
- 2r/3-1/6-(j-1)/2-(4d+7)/9=r/6+d/18-4/9.
+ 4r/5-r/20-r/3-r/9-2=11r/36-2>0\qquad(r\ge7).
 \]
-This is positive for $r\ge3$. At $r=2$, $j=1$, the denominator
-$9m+4$ is a unit. Every term beyond $(1,0)$ is therefore divisible
-by $3$, as required.
+For $1\le r\le6$ we have $h=0$ and the coefficient contains $p^r$.
+For $2\le r<a$ there are no multiples of $q$ and
+$\lceil r/p\rceil<r$. For $a\le r\le6$ the total loss is at most
+$\lceil r/3\rceil+\lceil r/9\rceil<r$ since $r\ge5$.
+When $r=1$, any factor of $p$ in $qm+a-1$ also divides the
+coefficient $a+q-1$ to the same order, because $0<a-1<q$.
+
+Finally $P(m)/p^{pm}\equiv1\pmod p$: after canceling the multiples
+of $q$, the unit factors in $(qm)!$ form $pm$ complete blocks of
+nonzero residues modulo $p$, and those from the multiples of $p$
+not divisible by $q$ form $m$ more. Wilson's formula gives
+$(-1)^{(p+1)m}=1$. Each of $qm+i$ for $1\le i<a$ has the same
+valuation and unit part modulo $p$ as $i$. This proves \eqref{other}.
+At $p=3$ it gives $v_3(A_{8m+5})=3m+1$ since $A_5=-12$.
+
+\paragraph{At the prime $7$.}
+Besides the class $1$ of the theorem, (\ref{other}) gives
+$v_7(A_{48m+a})=7m+\lfloor7a/48\rfloor$ for
+$a=5,9,13,17,25,29,33,37,41,45$. Indeed the respective residues
+of $A_a/7^{v_7((a-1)!)}$ modulo $7$ are
+$2,5,6,2,4,4,6,4,5,4$.
+For the remaining class $a=21$ one has
+\[
+ \frac{A_{48m+21}}{7^{7m+3}}\equiv 3+2m\pmod7 .
+\]
+To see this, only $r=0,1$ can contribute modulo $49$ to
+$A_{48m+21}/P_{21}(m)$. At $r\ge10$ use $11r/36-2>1$.
+At $2\le r\le9$ we have $h=0$ and the $r$ denominator factors
+start at $49m+20$; among their constant terms at most one is divisible
+by $7$, and none when $r=2$. Dividing the remaining terms by $7$ gives
+the affine function
+\[
+ 3b_{21}+69b_{69}m/20\pmod7
+\]
+of $m$, also valid when $m=0$. The unit in $P_{21}(m)$ is independent
+of $m$ modulo $7$. It is therefore enough to evaluate at $m=0,1$:
+$A_{21}/7^3\equiv3$ and $A_{69}/7^{10}\equiv5\pmod7$.
+All the small residues here can be computed with
+$D^2 X^k=k(k-1)X^{k-2}-k(k+1)X^{k+2}$ and
+$A_{2j+1}=[X](D^2)^j X$, using $D=Y\,d/dX$.
+
 \end{document}

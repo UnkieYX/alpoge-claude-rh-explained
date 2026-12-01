@@ -422,7 +422,7 @@ $\lfloor n\,p/(p^2-1)\rfloor$, where
 is the prediction. That is, the exponent is at least the prediction minus $1$. This is proved in
 \S\ref{el:sec} (Theorem~Le18). In the range computed ($n\le2001$, $n\equiv1\bmod4$) equality with the
 rounded prediction holds for most $n$. For the inert primes $3,7,11,19,23,31$ and $n\le201$ the excess over $n\,p/(p^2-1)$ is at most $1.65$.
-At $p=3$ it equals $v_3(m)-3/8$ for $n=8m+1$, $m\ge1$, and $-7/8$ for $n=8m+5$, $m\ge0$ \cite{LeEx}. The split primes $5,13,17,29$ divide none of the $A_n$ with $n\equiv1\bmod4$ (proved for all such $n$ in Proposition~Le20a of \S\ref{el:sec}). (Split primes are not excluded
+For every inert $p$, the excess over the rounded prediction is $v_p(m)$ at $n=(p^2-1)m+1$, $m\ge1$ \cite{LeEx}. The split primes $5,13,17,29$ divide none of the $A_n$ with $n\equiv1\bmod4$ (proved for all such $n$ in Proposition~Le20a of \S\ref{el:sec}). (Split primes are not excluded
 altogether: $157$ divides $A_{101}$. The point is that nothing forces them to divide. What is proved is that a split prime $p$ never divides $A_p$: Proposition~Le20 of \S\ref{el:sec}.)
 
 \textbf{Why.} Near the origin the addition law of an elliptic curve is a \emph{formal group}: a power series
@@ -11365,7 +11365,7 @@ $v_p(A_n)\ge\lfloor n\,p/(p^2-1)\rfloor$: Theorem~Le18. For the numbers $A_n$ th
 the one observed (see the comparison after Theorem~Le18); what is added is the range, all inert $p$ and
 all $n$.
 \item \S I.3: in that range the exponent exceeds $n\,p/(p^2-1)$ by at most $1.65$.
-At $p=3$ the excess equals $v_3(m)-3/8$ at $n=8m+1$, $m\ge1$, and $-7/8$ at $n=8m+5$, $m\ge0$ \cite{LeEx}.
+For each inert $p$ this excess is unbounded: it equals $v_p(m)-p/(p^2-1)$ at $n=(p^2-1)m+1$, $m\ge1$ \cite{LeEx}.
 \item \S I.3: the split primes $5,13,17,29$ divide none of the $A_n$ with $n\le201$, $n\equiv1\bmod4$
 (the other $A_n$ are zero), and $157$ divides
 $A_{101}$. Confirmed, and extended to $n\le2001$. \emph{Proved here}: a split prime $p$ does not divide $A_p$
@@ -12437,7 +12437,7 @@ $n$ & $v_3(A_n)$ & $\lfloor3n/8\rfloor$ & $v_7(A_n)$ & $\lfloor7n/48\rfloor$ & $
 no violation, and equality holds for $418$ of
 the $501$ values of $n$ when $p=3$, for $490$ when $p=7$, and for at least $465$ for each of the others.
 The largest excess over $n\,p/(p^2-1)$ in this range is $4.625$, at $p=3$, $n=1945$.
-This is the case $m=3^5$ of $v_3(A_{8m+1})=3m+v_3(m)$ for $m\ge1$. The complementary indices satisfy $v_3(A_{8m+5})=3m+1$ for $m\ge0$ \cite{LeEx}. For general $f$ the loss of $1$ in \eqref{el:div} occurs (computed with
+It occurs at $m=3^5$ in the formula $v_p(A_{(p^2-1)m+1})=pm+v_p(m)$ for every inert $p$ and $m\ge1$. At $p=3$ the complementary indices satisfy $v_3(A_{8m+5})=3m+1$ for $m\ge0$ \cite{LeEx}. For general $f$ the loss of $1$ in \eqref{el:div} occurs (computed with
 random $f$).\footnote{Script \texttt{el6\_inverse\_log.py}.} As said after Proposition~Le15, divisibilities
 of this kind at supersingular primes are in the literature (Katz \cite{Kat81}; Hurwitz \cite{Hur99} for the
 numbers $A_n$; both from memory), and we have not compared the statements. Two weaker forms of \eqref{el:divA} are worth recording. First,
@@ -12915,8 +12915,8 @@ used only in Proposition~Le20 (and through it in Proposition~Le20a\,(iii)); and 
 bound from a first course. The properties of $\sigma$ and $\zeta_{\rm w}$ are proved in \S1a. The definitions
 of \S III.5 (the hypothesis \textup{(B)} and the example) are used in \S9, but no result of \S III.5 is used.
 None of the statements is claimed to be new; see the remark after Proposition~Le15. \emph{Observed and
-not proved:} that the denominator of $r_k$ is exactly $4^k$. The valuations $v_3(A_n)$ are determined
-for every $n\equiv1\bmod4$ \cite{LeEx}. (That $5,13,17,29$ divide no $A_n$ with $n\equiv1\bmod4$ is proved: Proposition~Le20a\,(iii).)
+not proved:} that the denominator of $r_k$ is exactly $4^k$. The valuations $v_p(A_n)$ are determined
+for $n\equiv1\bmod(p^2-1)$ at every inert $p$, and for every $n\equiv1\bmod4$ at $p=3$ \cite{LeEx}. (That $5,13,17,29$ divide no $A_n$ with $n\equiv1\bmod4$ is proved: Proposition~Le20a\,(iii).)
 
 
 \section{What the proof takes from outside analytic number theory: a census}\label{cs:sec}
@@ -13705,7 +13705,7 @@ We thank Manvir Jaswal for comments on an earlier version of this paper.
 \bibitem[Kat81]{Kat81} N.~M.~Katz, Divisibilities, congruences, and Cartier duality, \emph{J. Fac. Sci. Univ. Tokyo Sect. IA Math.} 28 (1981), 667--678.
 \bibitem[Kud84]{Kud84} S.~S.~Kudla, Seesaw dual reductive pairs, in \emph{Automorphic Forms of Several Variables} (Katata, 1983), Progr. Math. 46, Birkh\"auser, 1984.
 \bibitem[Kur92]{Kur92} M.~Kurihara, Some remarks on conjectures about cyclotomic fields and $K$-groups of $\mathbb Z$, \emph{Compositio Math.} 81 (1992), 223--236.
-\bibitem[LeEx]{LeEx} \emph{The 3-adic valuations of the lemniscatic sine coefficients}, \texttt{lemniscate-excess.tex}.
+\bibitem[LeEx]{LeEx} \emph{The lemniscatic sine coefficients at inert primes}, \texttt{lemniscate-excess.tex}.
 \bibitem[Lan05]{Lan05} E.~Landau, \"Uber einen Satz von Tschebyschef, \emph{Math. Ann.} 61 (1905), 527--550.
 \bibitem[Leg08]{Leg08} A.-M.~Legendre, \emph{Essai sur la th\'eorie des nombres}, 2nd ed., Paris, 1808.
 \bibitem[LT65]{LT65} J.~Lubin and J.~Tate, Formal complex multiplication in local fields, \emph{Ann. of Math.} 81 (1965), 380--387.
