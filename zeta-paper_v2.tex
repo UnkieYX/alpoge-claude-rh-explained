@@ -12076,7 +12076,7 @@ $k\ge0$, and let $a=v_p(4k+1)$.}
 \item \emph{If $a\ge1$ then $v_p(\kappa_k)\ge1$.}
 \item \emph{If $a\ge2$, write $4k+1=p^2(4k'+1)$. Then}
 \begin{equation}\label{el:asd}
- \kappa_k\equiv-p\,\kappa_{k'}\pmod{p^{a}} .
+ \kappa_k\equiv-p\,\kappa_{k'}\pmod{p^{a+1}} .
 \end{equation}
 \end{enumerate}
 
@@ -12096,7 +12096,7 @@ $\binom{2j}{j}=\binom{2k'}{k'}(2j)!'/(j!')^2$. With \eqref{el:step1},
 \begin{equation}\label{el:step2}
  \kappa_k=p\,\kappa_{k'}\cdot(2j+1)\cdot4^{k'-k}\cdot\frac{(2k)!'\,(2j)!'}{(k!'\,j!')^2}.
 \end{equation}
-Let $b=a-1\ge1$ and $P=p^b$. Since $\kappa_{k'}\in\Z_{(p)}$, it suffices to show that the product of the last
+Let $b=a-1\ge1$ and $P=p^b$. We first show that the product $R$ of the last
 three factors of \eqref{el:step2} is $\equiv-1$ modulo $P$. Note that $P$ divides $m_1=4j+3$; write $m_1=Ps$
 with $s$ odd.
 
@@ -12119,13 +12119,45 @@ $(2k)!'(2j+1)!'\equiv-1$, and $(2k)!'(2j)!'\equiv-1/(2j+1)\equiv2\pmod P$.
 $0\le k_0<P$; then $j=P(w-1-k_1)+(P-1-k_0)$. By Lemma~Le11, $k!'\,j!'\equiv\pm k_0!'\,(P-1-k_0)!'\equiv\pm1$,
 so $(k!'j!')^2\equiv1\pmod P$.
 
-The product of the three factors is therefore $\equiv(-\frac12)\cdot1\cdot2=-1\pmod P$. \qed
+Thus $R\equiv(-\frac12)\cdot1\cdot2=-1\pmod P$.
+If $a\ge3$, part (i) gives $p\mid\kappa_{k'}$ because $p\mid4k'+1$.
+Thus $p\kappa_{k'}(R+1)$ is divisible by $p^{a+1}$.
+
+It remains to treat $a=2$. Write $t=k'$, $p=4d+3$, $h=2d+1$, $c=p-1-d$,
+and $A=(p^2-1)/4=pd+c$. Then $k=p^2t+A$, $2A=ph+h$, and $j=pt+d$.
+Put $f(n)=n!'$, $W=(p-1)!$, $H_s=\sum_{i=1}^s1/i$, with $H_0=0$.
+For $0\le s<p$ and $v\ge0$ we have
+\[
+ f(vp+s)\equiv W^v s!\,(1+vpH_s)\pmod{p^2}.
+\]
+Indeed, each full block of $p-1$ units contributes $W$ modulo $p^2$, since
+$H_{p-1}\equiv0\pmod p$ by pairing $i$ with $p-i$. The last $s$ factors
+give the displayed correction. Also $f(n+p^2)\equiv-f(n)\pmod{p^2}$
+by Lemma~Le11\,(i). Hence
+\[
+ 4^{k-t}R=\frac{f(2k)f(2j+1)}{f(k)^2 f(j)^2}
+ \equiv \frac{W(h!)^2}{(c!d!)^2}
+    \bigl(1+p((h+2t)H_h-2dH_c-2tH_d)\bigr)\pmod{p^2}.
+\]
+Reflecting the last $d$ or $h$ factors in $W$ gives
+$W\equiv(-1)^d d!c!(1-pH_d)\equiv-(h!)^2(1-pH_h)\pmod{p^2}$.
+Since $H_c\equiv H_d\pmod p$ and $2d+2=h+1$, this reduces to
+\[
+ 4^{k-t}R\equiv-\bigl(1+p(h+1+2t)(H_h-H_d)\bigr)\pmod{p^2}.
+\]
+Finally $H_h-H_d=\sum_{i=1}^h(-1)^{i-1}/i$.
+Expanding $(2^p-2)/p$ and using
+$\binom pi/p=\binom{p-1}{i-1}/i\equiv(-1)^{i-1}/i\pmod p$,
+pair the terms $i$ and $p-i$ to get $H_h-H_d\equiv(2^{p-1}-1)/p\pmod p$.
+Now $4^{k-t}=(2^{p-1})^{(p+1)(4t+1)/2}$, whose exponent is
+$h+1+2t$ modulo $p$. Its first-order expansion gives $R\equiv-1\pmod{p^2}$,
+as required. \qed
 
 \noindent \emph{Examples.} $p=3$, $k=2$, $k'=0$: $\kappa_2=\frac38$ and $\frac38+3=\frac{27}8$. $p=7$,
 $k=12$, $k'=0$: $\kappa_{12}+7=\frac{2704156}{4^{12}}+7=7^3\cdot\frac{350276}{4^{12}}$. Both (i) and (ii)
 were tested for all $4k+1\le4\cdot10^6$ and the $24$ inert primes $p\le199$, in exact
-$p$-adic arithmetic;\footnote{Script \texttt{el3\_congruence.py}.} in every case \eqref{el:asd} holds even
-modulo $p^{a+1}$, which we do not prove. With the sign $+p$ in place of $-p$ it fails at $k=(q-1)/4$.
+$p$-adic arithmetic.\footnote{Script \texttt{el3\_congruence.py}.} With the sign $+p$ in place of $-p$,
+\eqref{el:asd} fails at $k=(q-1)/4$.
 
 \textbf{Theorem Le13 (the functional equation).} \emph{Let $p\equiv3\bmod4$ and $q=p^2$. Then}
 \begin{equation}\label{el:fe}
@@ -12146,7 +12178,7 @@ $(\kappa_{(q-1)/4}-p)/q$, and $\kappa_{(q-1)/4}-p\equiv-2p\pmod{p^2}$. \qed
 \noindent Congruences of this kind for the coefficients of a differential on an elliptic curve go back to
 Atkin and Swinnerton-Dyer \cite{ASD71} (cited from memory). In the form of Hazewinkel \cite{Haz78},
 (33.2.3), ``Theorem (Atkin--Swinnerton-Dyer conjectures)'' (read in a local copy), with the parameters
-$a_p=0$, $b_p=1$ there, the statement is \eqref{el:asd} with the same modulus $p^a$; according to the notes
+$a_p=0$, $b_p=1$ there, the statement gives \eqref{el:asd} modulo $p^a$. According to the notes
 (E.5.2) on that section in \cite{Haz78}, p.~476 (read in a local copy), proofs were announced and sketched by
 Cartier, and another proof was given by Ditters. We have not checked
 that the lemniscate with these parameters satisfies the hypotheses of that theorem; Theorem~Le12 is proved
@@ -12228,33 +12260,40 @@ logarithms, and it is the source of the divisibility in \S6.
 and let $g=\sum_{n\ge1}g_nz^n$ be the inverse series of $L_+$ or of $L_-$. Then $g_n=0$ unless
 $n\equiv1\bmod(q-1)$, and for $n=1+j(q-1)$ the number}
 \begin{equation}\label{el:Hur}
- \frac{n!\,g_n}{p^{\,pj}}\qquad\text{is an integer.\quad Thus } v_p(n!\,g_n)\ge\frac{p\,(n-1)}{p^2-1}.
+ \frac{n!\,g_n}{p^{\,pj}}\qquad\text{is an integer prime to }p.
+ \qquad v_p(n!\,g_n)=\frac{p\,(n-1)}{p^2-1}.
 \end{equation}
 
-\emph{Proof.} Let $\varepsilon=\pm1$ be the sign. The equation $L_\varepsilon(g(z))=z$ is
-$g=z-\sum_{e\ge1}\varepsilon^ep^{-e}g^{q^e}$. It determines $g_n$ from the $g_j$ with $j<n$, and by induction $g$
-has terms only in the degrees $\equiv1\bmod(q-1)$, since $q^e\equiv1$. Let $\mathfrak r=p^{p/(q-1)}$, a
-positive real number, and put $H(x)=\mathfrak r\,g(x/\mathfrak r)=\sum_ng_n\mathfrak r^{1-n}x^n$. Its
-coefficients are the rational numbers $g_np^{-pj}$, $n=1+j(q-1)$. Substituting $z=x/\mathfrak r$ and
-multiplying by $\mathfrak r$,
+\emph{Proof.} Write $\varepsilon=\pm1$ for the sign in $L_\varepsilon$.
+Lagrange inversion gives $ng_n=[t^{n-1}](t/L_\varepsilon(t))^n$.
+Indeed $ng_n$ is the residue of $g'(z)z^{-n}\,dz$ at $0$.
+Substitution of $z=L_\varepsilon(t)$ gives the residue of $L_\varepsilon(t)^{-n}\,dt$.
+Expanding the negative power by the multinomial formula gives
 \begin{equation}\label{D:482}
- H=x-\sum_{e\ge1}\varepsilon^e\,\frac{H^{q^e}}{p^{d_e}},\qquad d_e=e+\frac{p\,(q^e-1)}{q-1} .
+ n!g_n=\sum_{\sum_e(q^e-1)k_e=n-1}
+ (-1)^{\sum_e k_e}\varepsilon^{\sum_e e k_e}
+ \frac{(\sum_e q^e k_e)!}{p^{\sum_e e k_e}\prod_e k_e!}.
 \end{equation}
-By Legendre's formula, $v_p(q^e!)=\frac{q^e-1}{p-1}=(p+1)\frac{q^e-1}{q-1}=d_e+\big(1+q+\cdots+q^{e-1}\big)-e\ge d_e$.
-So $w_e=q^e!/p^{d_e}$ is an integer, and
+Here $e\ge1$ and $k_e\ge0$. The sum is empty unless $n=1+j(q-1)$.
+For such $n$, factor the numerator into the multinomial coefficient with parts $q^e k_e$
+times $\prod_e(q^e k_e)!$. By Legendre's formula,
+$v_p((q^ek_e)!)-v_p(k_e!)=(q^e-1)k_e/(p-1)$.
+Thus each summand has denominator a power of $p$ in lowest terms and valuation at least
 \begin{equation}\label{el:Heq}
- H=x-\sum_{e\ge1}\varepsilon^e\,w_e\,\frac{H^{q^e}}{q^e!} .
+ \sum_e\left(\frac{q^e-1}{p-1}-e\right)k_e
+ =pj+\sum_e\left(\frac{q^e-1}{q-1}-e\right)k_e.
 \end{equation}
-We show by induction on $n$ that the coefficient of $x^n$ in $H$ is an integer divided by $n!$. Let $H_{<n}$
-be the sum of the terms of $H$ of degree $<n$. By induction it is a Hurwitz series over $\Z$. The
-coefficient of $x^n$ on the right of \eqref{el:Heq} is the same for $H$ and for $H_{<n}$, because $q^e\ge2$
-and $H$ has no constant term. By Lemma~Le3 each $H_{<n}^{\,q^e}/q^e!$ is a Hurwitz series over $\Z$. \qed
+The term in parentheses in the last sum is zero for $e=1$ and positive for every $e\ge2$.
+For $k_1=j$ and all other $k_e=0$ the multinomial coefficient is $1$, so this one summand
+has valuation exactly $pj$. After division by $p^{pj}$ it is a unit at $p$ and every other
+summand is divisible by $p$. For $j=0$ the empty product gives $g_1=1$. \qed
 
-\noindent So $H$ is a Hurwitz series over $\Z$: the inverse of the logarithm, after the change of scale
-$\mathfrak r$, has integral derivatives. This is the exact analogue of $e^z-1=\sum z^n/n!$ for the
+\noindent Put $\mathfrak r=p^{p/(q-1)}$ and $H(x)=\mathfrak r\,g(x/\mathfrak r)$.
+Its derivatives of order $n=1+j(q-1)$ are $n!g_n/p^{pj}$, so $H$ is a Hurwitz series over $\Z$.
+This is the exact analogue of $e^z-1=\sum z^n/n!$ for the
 multiplicative group, and the scale $\mathfrak r$ carries the gain: $v_p(\mathfrak r)=p/(p^2-1)$ per
-derivative. For $p=3$: $g_-(z)=z+z^9/3+\cdots$, and $9!/3=3^3\cdot4480$. In a computation of
-$g_\pm$ up to $z^{1500}$ for $p=3,5,7,11$ the bound \eqref{el:Hur} holds with equality at \emph{every}
+derivative. For $p=3$: $g_-(z)=z+z^9/3+\cdots$, and $9!/3=3^3\cdot4480$. A computation of
+$g_\pm$ up to $z^{1500}$ for $p=3,5,7,11$ confirms \eqref{el:Hur} at every
 $n\equiv1\bmod(q-1)$ in the range.\footnote{Scripts \texttt{el6\_inverse\_log.py} and
 \texttt{el10\_examples.py}.} Since $v_p(n!)\le(n-1)/(p-1)$ by Legendre's formula, and
 $\frac p{q-1}-\frac1{p-1}=-\frac1{q-1}$, the bound \eqref{el:Hur} implies
@@ -12877,8 +12916,8 @@ used only in Proposition~Le20 (and through it in Proposition~Le20a\,(iii)); and 
 bound from a first course. The properties of $\sigma$ and $\zeta_{\rm w}$ are proved in \S1a. The definitions
 of \S III.5 (the hypothesis \textup{(B)} and the example) are used in \S9, but no result of \S III.5 is used.
 None of the statements is claimed to be new; see the remark after Proposition~Le15. \emph{Observed and
-not proved:} that the denominator of $r_k$ is exactly $4^k$; that \eqref{el:asd} holds modulo $p^{a+1}$;
-that equality holds in \eqref{el:Hur} for every $n$; that the excess of $v_p(A_n)$ over $n\,p/(p^2-1)$ is
+not proved:} that the denominator of $r_k$ is exactly $4^k$;
+that the excess of $v_p(A_n)$ over $n\,p/(p^2-1)$ is
 unbounded. (That $5,13,17,29$ divide no $A_n$ with $n\equiv1\bmod4$ is proved: Proposition~Le20a\,(iii).)
 
 
