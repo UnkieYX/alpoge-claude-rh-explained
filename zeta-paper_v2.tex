@@ -4177,10 +4177,9 @@ Remark~(2) after Theorem~J.
 \item Hypothesis (B) for the theta kernels of the construction: the height-two formal group at an inert
 prime, the series $\beta$, and the integrality (B4). This is the arithmetic input of the whole section.
 \item The passage from Theorem~J to \eqref{dv:link}: items (iii) and (iv) above, with the loss terms.
-\item An example for $d\ge4$ with an exceptional monomial; none is known to us. (That the series $\beta$ of
-the example after Theorem~J satisfies (B1)--(B4) in all degrees is no longer open: it is proved in
-\S\ref{el:sec}, Proposition~Le22.) For $d\ge4$ Lemmas 3--4 and
-Theorem~J were tested only on a series without exceptional monomials and on the combinatorial steps.
+\item The longer-orbit example is now supplied by Proposition~Le22a in \S\ref{el:sec}. At $\ell=3$
+it attains equality in \eqref{dv:beta} at $X_0^3X_1$ for every even $d\ge4$. The numerical tests of
+Theorem~J for $d\ge4$ used a series without exceptional monomials and the combinatorial steps.
 \item To follow, in the source, how the statement for one Taylor coefficient on the route of the final
 theorem, \texttt{lemma\_R\_log\_loss}, is used in place of Proposition~5. (The statements
 \texttt{TopRadius}, \texttt{top\_radius\_holds}, \texttt{LemmaR} and \texttt{ThmABound} of the archive are
@@ -12836,7 +12835,53 @@ exceptional monomials of this $\beta$, and the tests of Theorem~J on it, are not
 Proposition~Le22 the conclusions of Lemmas~3 and~4 of \S III.5 hold for this $\beta$ in all degrees. So
 the term $\mathrm{ex}(n)$ of \eqref{dv:beta} cannot be omitted: equality holds at every exceptional monomial
 of degree $\le800$, by the computation reported there. That equality holds at all exceptional monomials is
-not proved. No example with $d\ge4$ is given here.
+not proved.
+
+\textbf{Proposition Le22a (an exceptional monomial on a longer orbit).}
+\emph{For $\ell=3$ and every even $d\ge4$ there is a series satisfying \textup{(B1)--(B4)} for the
+shift $s\mapsto s-2$ on $\Z/d$. Its coefficient at $X_0^3X_1$ has valuation $-1$, attaining
+\eqref{dv:beta}.}
+
+\emph{Proof.} Take the two-site series $\beta_2$ of Proposition~Le22 with $c=-i$.
+Put $C(X)=\beta_2(\sum_{s\ {\rm even}}X_s,\sum_{s\ {\rm odd}}X_s)$.
+First we check (B4) for $C$, before imposing the torus symmetry.
+Write $\lambda(t)=L_+(t)=\sum_{e\ge0}t^{9^e}/3^e$. For every finite list $Z$ the series
+$P(Z)=\lambda^{-1}(\sum_j\lambda(Z_j))$ has coefficients in $\Z_{(3)}$. Indeed,
+$\lambda(t)=t+\lambda(t^9)/3$ gives
+\[
+ P(Z)=\sum_j Z_j+\tfrac13\big(\lambda(P(Z^9))-\lambda(P(Z)^9)\big),
+ \qquad Z^9=(Z_j^9)_j .
+\]
+To compute a homogeneous part of degree $n\ge2$, both occurrences of $P$ on the right may be
+replaced by its truncation $V$ to degrees $<n$. If $V$ is integral, $V(Z^9)\equiv V(Z)^9\bmod3$,
+so Lemma~Le14(a) makes the difference in parentheses divisible by $3$. This proves the claim by
+induction, starting with the linear part $\sum_jZ_j$.
+
+For either parity class $I$, summing \eqref{dv:log} gives
+$\sum_{s\in I}L_s(Z)=\sum_{s\in I}\lambda(Z_s)=\lambda(P((Z_s)_{s\in I}))$,
+since every shift $s\mapsto s-2e$ permutes $I$. Apply this identity to each of the three lists
+in the doubled variables of $\Delta_i$, for $i=1,2$. Then $\exp(\Delta_i C)\circ L$ is
+the integral three-variable series $\exp(\Delta_i\beta_2)\circ(\lambda,\lambda,\lambda)$
+from Proposition~Le22 with these three integral series $P$ substituted. Its constant term is $1$.
+
+Set $N=3^d-1$ and take a primitive $N$th root $\zeta$ in $K=\Q_3(\zeta)$.
+Write $D_j X=(\zeta^{j\,\mathrm{lw}(s)}X_s)_s$, with the same weight on each copy of a site, and put
+$\beta_d=N^{-1}\sum_{j=0}^{N-1} C(D_jX)$. This keeps exactly the monomials of weight zero modulo
+$N$. Hence $\beta_d$ is invariant, its coefficients still lie in $K_0=\Q_3(i)\subset K$
+($4\mid N$), and its monomials retain positive degree in each parity and total degree at least four.
+These are (B1)--(B3). In \eqref{dv:log} one has
+$9^e\mathrm{lw}(s-2e)\equiv\mathrm{lw}(s)\bmod N$, so $L(D_jZ)=D_jL(Z)$.
+The substitutions $D_j$ also commute with the two differences. Thus the $N$th power of
+$\exp(\Delta_i\beta_d)\circ L$ is the product of the $N$ series
+$(\exp(\Delta_i C)\circ L)(D_jZ)$. Each is integral with constant term $1$ in $K$.
+Since $N$ is a $3$-adic unit, the $N$th root with constant term $1$ is integral by coefficient
+recursion. This gives (B4).
+
+In the two-site example the term $-5cz^4/12$ of $m(z)$ gives coefficient $-5c/3$ at $X_0^3X_1$.
+Both parity substitution and projection preserve this coefficient, since its weight is $3-3=0$.
+Its valuation is $-1$. The sites $0,1$ and powers $3^1,3^0$ give $0+1=1+0$ in $\Z/d$, so this
+monomial is exceptional. At degree four the right side of \eqref{dv:beta} is
+$1/2-4/8-1=-1$. \qed
 
 \subsection*{10.\quad Correspondence with the Lean development}
 
@@ -12870,7 +12915,7 @@ not the source's. For the bound \eqref{el:Hur} with the factorial, and for Theor
 counterpart in the Lean development.
 
 \textbf{What this section proves, and what it cites.} \emph{Proved here:} all numbered statements Le1 to
-Le22, with Lemma~Le5a, Corollary~Le6a and Proposition~Le20a. \emph{Cited:} the four items (C1) to (C4) of the list at the
+Le22, with Lemma~Le5a, Corollary~Le6a and Propositions~Le20a and~Le22a. \emph{Cited:} the four items (C1) to (C4) of the list at the
 beginning of the section and nothing else: the theory of elliptic functions and of $\wp$ from \cite{Apo90},
 Chapter~1; the two-squares theorem, used only in the first equality of \eqref{el:T0}; Lucas's congruence,
 used only in Proposition~Le20 (and through it in Proposition~Le20a\,(iii)); and Legendre's formula, the theorem of Euler and Fermat and Chebyshev's
