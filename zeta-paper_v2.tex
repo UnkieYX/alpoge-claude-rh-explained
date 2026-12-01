@@ -501,11 +501,11 @@ $y^2=1-x^4$. And $T_4/T_0=0.12131\ldots=\frac14(\varpi/\pi)^4$ (Proposition~Le7)
  r_1=\tfrac14,\quad r_2=\tfrac{17}{16},\quad r_3=-\tfrac{111}{64},\quad r_4=\tfrac{12513}{256},
  \quad r_5=-\tfrac{146079}{1024},\ \ldots
 \end{equation}
-The $r_k$ are rational with denominator dividing $4^k$ (proved in \S\ref{el:sec}, Corollary~Le8); the values shown are exact.
+The reduced denominator of $r_k$ is $4^k$ for every $k$ (proved in \S\ref{el:sec}, Corollary~Le8). The values shown are exact.
 The reason is the identity $\Theta(z)/T_0=\sigma(u)^2\wp(u)$
 with $u=\varpi z/2\pi$, where $\sigma$ and $\wp$ are the Weierstrass functions of the lattice with $g_2=4$,
 $g_3=0$, whose Taylor coefficients are rational; this identity is proved in \S\ref{el:sec} (Theorem~Le6).
-It gives $r_k$ with denominator dividing $4^k$. That lattice sums of
+That lattice sums of
 this kind are algebraic multiples of powers of a period is a classical theorem; compare Damerell
 \cite{Dam70}. So derivatives of $\Theta$ are \emph{arithmetic} objects, once the period is removed. Each derivative costs one factor $\varpi/\pi$; this is why a term linear in the order
 of differentiation, $-a\log\Omega$, appears in the size estimate of \S I.7.
@@ -11383,9 +11383,7 @@ $R=\varpi/\sqrt2$: Theorem~Le9.
 \item \S I.4.1: $T_0=\sqrt2\,\varpi/\pi$ and $T_4/T_0=\frac14(\varpi/\pi)^4$. \emph{Proved here}, from the
 two-squares theorem, which is cited: Proposition~Le7.
 \item \S I.4.1: the numbers $r_k=T_{4k}/(T_0(\varpi/\pi)^{4k})$ are rational with denominator $4^k$
-(identified numerically for $k\le30$). \emph{Proved here}: they are rational, with denominator dividing
-$4^k$ (Corollary~Le8). That the denominator is exactly $4^k$ is observed for $k\le120$ and \emph{not
-proved}.
+(identified numerically for $k\le30$). Corollary~Le8 proves the exact denominator for every $k$.
 \item \S I.4.1: the identity $\Theta(z)/T_0=\sigma(u)^2\wp(u)$ with $u=\varpi z/2\pi$ (observed to $400$
 digits). \emph{Proved here}: Theorem~Le6. The normalisation printed in \S I.4.1 is correct.
 \item \S I.4.1: the exponent of $3$ in $r_{30}$ is $14$. Confirmed; by Corollary~Le8 the rational number
@@ -11871,17 +11869,31 @@ $S^2=(\varpi/\pi)^2(1-\wp(u-\frac12i\varpi))$ at a complex point.\footnote{Scrip
 mean of $1$ and $\sqrt2$.}
 
 \textbf{Corollary Le8 (the rational numbers $r_k$).} \emph{Write $\Phi(u)=\sum_{k\ge0}\phi_ku^{4k}$. Then
-$(4k)!\,\phi_k$ is an integer divisible by $4^k$, and}
+$(4k)!\,\phi_k$ is $4^k$ times an odd integer, and the reduced denominator of}
 \begin{equation}\label{el:rk}
- r_k=\frac{T_{4k}}{T_0\,(\varpi/\pi)^{4k}}=\frac{(4k)!\,\phi_k}{16^k}\in\frac1{4^k}\,\Z .
+ r_k=\frac{T_{4k}}{T_0\,(\varpi/\pi)^{4k}}=\frac{(4k)!\,\phi_k}{16^k}
 \end{equation}
+\emph{is exactly $4^k$.}
 \emph{Proof.} The equality is \eqref{el:theta}: $T_{4k}=(4k)!\,T_0\,\phi_k\,(\varpi/2\pi)^{4k}$. Let
 $\mu=1+i$, so $\mu^4=-4$ and $\mathrm{sl}(u)=\mu^{-1}\mathrm{sl}^\flat(\mu u)$. Then
 $2M(u)=E_1(\mu u)$ with $E_1(x)=-\frac12\int_0^x\!\!\int_0^y\mathrm{sl}^\flat(s)^2\,ds\,dy$. By
 Lemma~Le4\,(ii) and Lemma~Le3, $\mathrm{sl}^\flat\cdot(\mathrm{sl}^\flat)'$ is a Hurwitz series over $\Z$,
 so $(\mathrm{sl}^\flat)^2=2\int_0^x\mathrm{sl}^\flat(\mathrm{sl}^\flat)'$ is twice a Hurwitz series over $\Z$,
 and $E_1$ is a Hurwitz series over $\Z$ with $E_1(0)=0$. By Lemma~Le3, $\exp(E_1)=\sum_ne_nx^n/n!$ with
-$e_n\in\Z$. So $\Phi(u)=\exp(E_1(\mu u))$ gives $(4k)!\,\phi_k=e_{4k}\mu^{4k}=(-4)^ke_{4k}$. \qed
+$e_n\in\Z$. So $\Phi(u)=\exp(E_1(\mu u))$ gives $(4k)!\,\phi_k=e_{4k}\mu^{4k}=(-4)^ke_{4k}$.
+
+It remains to show that $e_{4k}$ is odd. Work modulo $2$ in the ring of integer Hurwitz series.
+Every series $H$ satisfies $H^2\equiv H(0)^2$, since $(H-H(0))^2/2$ is integral by Lemma~Le3.
+Put $S=\mathrm{sl}^\flat$, $B=E_1''=-S^2/2$, and $F=\exp(E_1)$.
+Since $E_1'(0)=B(0)=0$, we have
+\[
+ F''=\bigl(B+(E_1')^2\bigr)F\equiv BF,\qquad
+ F^{(4)}\equiv B''F+BF''\equiv (B''+B^2)F\equiv B''F\pmod 2.
+\]
+By Lemma~Le4\,(ii) and its proof, $S'(0)=1$ and $S''=S^3/2$. Thus
+$B''=-(S')^2-SS''=-(S')^2-2B^2\equiv1$.
+Comparing the coefficients of $x^n/n!$ in $F^{(4)}\equiv F$ gives
+$e_{n+4}\equiv e_n\pmod2$. As $e_0=1$, every $e_{4k}$ is odd. \qed
 
 \noindent So $r_k=(-1)^ke_{4k}/4^k$, and the proof is a recipe for computing it. We computed $\Phi$
 exactly in two ways, from $\mathrm{sl}$ as here and from the Laurent coefficients of
@@ -11898,8 +11910,7 @@ The values are
 \end{aligned}
 \end{equation}
 The first five are the values of \S I.4.1. For $k\le10$ they agree with the lattice sums to $59$ digits.
-For $k\le120$ the denominator of $r_k$ is exactly $4^k$; that it is never smaller is observed, not
-proved. The exponent of $3$ in $r_{30}$ is $14$.
+The exponent of $3$ in $r_{30}$ is $14$.
 
 \subsection*{3.\quad The size of $A_n$}
 
@@ -12877,7 +12888,7 @@ used only in Proposition~Le20 (and through it in Proposition~Le20a\,(iii)); and 
 bound from a first course. The properties of $\sigma$ and $\zeta_{\rm w}$ are proved in \S1a. The definitions
 of \S III.5 (the hypothesis \textup{(B)} and the example) are used in \S9, but no result of \S III.5 is used.
 None of the statements is claimed to be new; see the remark after Proposition~Le15. \emph{Observed and
-not proved:} that the denominator of $r_k$ is exactly $4^k$; that \eqref{el:asd} holds modulo $p^{a+1}$;
+not proved:} that \eqref{el:asd} holds modulo $p^{a+1}$;
 that equality holds in \eqref{el:Hur} for every $n$; that the excess of $v_p(A_n)$ over $n\,p/(p^2-1)$ is
 unbounded. (That $5,13,17,29$ divide no $A_n$ with $n\equiv1\bmod4$ is proved: Proposition~Le20a\,(iii).)
 
