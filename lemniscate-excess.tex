@@ -1,0 +1,237 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs}
+\usepackage[margin=1in]{geometry}
+\newcommand{\val}{v_3}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\slf}{\operatorname{sl}}
+\title{Unbounded excess in the 3-adic valuations\\of the lemniscatic sine coefficients}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+The lemniscatic sine $\slf$ is the compositional inverse at the origin of
+\[
+ L(x)=\int_0^x \frac{dt}{\sqrt{1-t^4}} .
+\]
+Write $A_n=\slf^{(n)}(0)$ and normalize $\val(3)=1$. Theorem Le18 of the
+companion manuscript \emph{The Alp\"oge--Claude proof of the Riemann
+hypothesis explained for the Riemann zeta function}, version~2, gives
+$\val(A_n)\ge\lfloor 3n/8\rfloor$ for $n\equiv1\bmod4$.
+The following subsequence explains the excesses seen at $n=1945$ and $5833$.
+
+\noindent\textbf{Theorem.}
+\emph{For every integer $a\ge0$,}
+\[
+ \val(A_{1+8\cdot3^a})=3\cdot3^a+a.
+\]
+\emph{Thus the excess over the rounded bound is $a$, and the excess over
+$3n/8$ is $a-3/8$.}
+
+\section{A coefficient near two simple roots}
+
+Work in $\Q_3(w)$ with $w^2=3$. Set
+\[
+ t_k=\frac{\binom{2k}{k}}{4^k(4k+1)},\qquad W(y)=\sum_{k\ge0}t_kw^ky^k.
+\]
+Expanding the integrand gives $W(x^4/w)=L(x)/x$. The terms of degrees
+$0$ and $2$ are units. Separate them by writing
+\[
+ W(y)=1+uy^2+E(y),\qquad u=1/8,\qquad q=-1/u=-8 .
+\]
+Every nonzero coefficient $[y^k]E$ has valuation at least $k/4$ and at
+least $1/2$. Indeed $3^{k/4}\ge4k+1$ for $k\ge16$, by comparing consecutive
+ratios starting at $16$. For $1\le k<16$ other than $2$, the only
+denominators $4k+1$ divisible by $3$ occur at $k=5,8,11,14$ and have
+valuations $1,1,2,1$. The assertion follows directly. In particular $E$
+converges on the closed unit disk. For $j,r\ge1$ write
+\begin{equation}\label{coeff}
+ c_{jr}=[y^{2r}]E(y)^j,\qquad
+ \val(c_{jr})\ge\lceil\max(j,r)/2\rceil .
+\end{equation}
+Indeed a product of total degree $2r$ has valuation at least $r/2$ and
+$j/2$. It contains $w^{2r}=3^r$, so its valuation is integral.
+
+Put $m=3^a$. Lagrange inversion gives
+\[
+ A_{8m+1}=(8m)!\,3^{-m} C(m),\qquad C(m)=[y^{2m}] W(y)^{-8m-1}.
+\]
+The expression with $E=0$ gives $(-u)^m\binom{9m}{m}$. Divide by
+this expression and normalize by $9$:
+\begin{equation}\label{norm}
+ F(m)=\frac{9 C(m)}{(-u)^m\binom{9m}{m}},\qquad
+ \val(A_{8m+1})=3m-2+\val(F(m)).
+\end{equation}
+For the second identity, the base-$3$ digit sums of $m,8m,9m$ are $1,4,1$.
+Legendre's formula gives $\val((8m)!)=4m-2$ and $\val\binom{9m}{m}=2$.
+
+\section{Constant and linear terms}
+
+Expanding in $E/(1+uy^2)$ and extracting the coefficient of $y^{2m}$ gives
+\[
+ F(m)=9+\sum_{\substack{j\ge1\\1\le r\le m}} c_{jr}q^r B_{jr}(m),
+\]
+where
+\begin{align*}
+ B_{jr}(m)&=9(-1)^j\binom{8m+j}{j}
+       \frac{\binom{9m+j-r}{m-r}}{\binom{9m}{m}}\\
+ &=\frac{9(-1)^j}{j!}\,\frac{m!}{(m-r)!}\frac{(9m+j-r)!}{(9m)!}.
+\end{align*}
+The first line shows $\val(B_{jr}(3^a))\ge0$ when $r\le m$. For fixed
+$j,r$, the second line gives a rational function regular at zero. When
+$r>j$, cancel the factors $m$ and $9m$ before evaluation. The two formulas
+are
+\begin{equation}\label{factor}
+ B_{jr}(z)=
+ \begin{cases}
+ \displaystyle\binom{r-1}{j}\,
+ \frac{\prod_{i=1}^{r-1}(1-z/i)}{\prod_{i=1}^{r-j-1}(1-9z/i)},&r>j,\\[8pt]
+ \displaystyle\frac{9(-1)^{j+r-1}z}{r\binom jr}
+ \prod_{i=1}^{r-1}(1-z/i)\prod_{i=1}^{j-r}(1+9z/i),&r\le j.
+ \end{cases}
+\end{equation}
+We will use the two sums
+\[
+ F_0=9+\sum_{j,r\ge1}c_{jr}q^r B_{jr}(0),\qquad
+ F_1=\sum_{j,r\ge1}c_{jr}q^r B'_{jr}(0).
+\]
+The first converges by \eqref{coeff} and \eqref{factor}. We prove convergence
+of the second in Section~\ref{linear} and show that $F(3^a)$ agrees with
+$F_0+3^aF_1$ to the precision needed for the theorem.
+
+\section{The constant vanishes by triplication}
+
+By \eqref{factor}, $F_0-9$ contains only $r>j$, with
+$B_{jr}(0)=\binom{r-1}{j}$. Let $y_\pm(s)$ be the two local square roots
+of $s$ near $q$, and put $e_\pm(s)=E(y_\pm(s))$. Both branches exist
+since $q\equiv1\bmod3$. Averaging their $j$th powers retains exactly
+$\sum_r c_{jr}s^r$. Consequently, for $j\ge1$,
+\[
+ \sum_{r>j}c_{jr}q^r\binom{r-1}{j}
+ =\operatorname{mean}_{\pm}\frac{q^{j+1}}{j!}
+ \left(\frac{d}{ds}\right)^j\!
+ \left.\left(\frac{e_\pm(s)^j}{s}\right)\right|_{s=q}.
+\]
+Indeed the indicated derivative on $s^{r-1}$ supplies $\binom{r-1}{j}$
+after division by $j!$, and $E^j$ has zero constant term. For $j=0$ the
+right side is $1$.
+
+For a local series $e$ and $f(s)=1/s$, Lagrange inversion in a variable
+$t$ gives
+\[
+ \sum_{j\ge0}\frac{t^j}{j!}
+ \left(\frac{d}{ds}\right)^j [f(s)e(s)^j]_{s=q}
+ =\frac{f(S)}{1-te'(S)},\qquad S=q+t e(S).
+\]
+For example, take the residue of $f(q+h)/(h-te(q+h))$, expanding first
+in $t$ for the left side and using the simple zero at $h=S-q$ for the
+right side. For $e=e_\pm$ the identity can be evaluated at the unit $t=q$.
+The Taylor coefficients of $1/s$ and $y_\pm(s)$ at $q$ are integral
+(for the square roots, compare coefficients of $y_\pm^2=s$ and divide by
+the unit $2y_\pm(q)$). The coefficients of $e_\pm$ lie in $w\Z_3[w]$.
+Hence the $j$th term is divisible by $w^j$, and $S=q+t e_\pm(S)$ has a
+unique solution reducing to $q$ modulo $w$ by contraction.
+
+Put $y=y_\pm(S)$ on each branch. Then $S=q(1+e_\pm(S))$ gives $W(y)=0$,
+and $1-qe'_\pm(S)=-qW'(y)/(2y)$. Restoring the $j=0$ term yields
+\begin{equation}\label{mean}
+ F_0=8+\operatorname{mean}_{\pm}\frac{q}{S(1-qe'_\pm(S))}
+     =8-\operatorname{mean}_{\pm}\frac{2}{yW'(y)} .
+\end{equation}
+To evaluate these two derivatives, consider the rational triplication map
+\[
+ R(x)=\frac{x(3-6x^4-x^8)}{1+6x^4-3x^8}.
+\]
+Direct multiplication verifies
+$(1-x^4)R'(x)^2=9(1-R(x)^4)$. Choosing the sign by $R'(0)=3$ and
+integrating gives $L(R(x))=3L(x)$. This power series identity holds
+throughout $\val(x)>0$, where the denominator of $R$ is a unit. For
+$x^4=-3\pm2w$ it gives $L(x)=0$. Thus $y=x^4/w=-w\pm2$ are the two
+roots in \eqref{mean}, as they reduce to the two distinct square roots of
+$q$ modulo $w$.
+
+Differentiating $W(y)=L(x)/x$, with $x^4=wy$, gives
+$4yW'(y)=L'(x)-W(y)$. At our roots $1/L'(x)=\sqrt{1-x^4}$ takes the
+values $1\mp w$, since its square is $4\mp2w$ and its reduction is $1$.
+The mean of the two values is $1$. Equation~\eqref{mean} now gives $F_0=0$.
+
+\section{The linear approximation and four finite values}\label{linear}
+
+Write $h=\max(j,r)$ and $b=\lfloor\log_3 h\rfloor$. When $r>j$,
+the logarithmic derivative of the product in \eqref{factor} at zero is
+a sum of terms $-1/i$ and $9/i$, so $\val(B'_{jr}(0))\ge-b$. When $r\le j$,
+the derivative is $9(-1)^{j+r-1}/(r\binom jr)$, of valuation at least
+$2-2b$. Indeed $\val(r)\le b$ and the number of base-$3$ carries in
+$r+(j-r)=j$ is at most $b$. Together with \eqref{coeff} these logarithmic
+losses prove convergence of $F_1$. For $h\ge12$ every summand belongs
+to $27\Z_3$, since $3^{(h-2)/4}\ge h$ (check $12$ and compare consecutive
+ratios).
+
+For $a\ge3$ put $P=a+3$. In $F(m)-F_0-mF_1$ the terms with $h\ge2P$ lie
+in $3^P\Z_3$ by \eqref{coeff}, integrality of $B_{jr}(m)$ for $r\le m$,
+and the derivative bound for $h\ge12$. When $r>m$ the sum for $F(m)$ has
+no term. In the remaining terms $h<2P<3^a$, so $r\le m$, $a>b$ and every
+$m/i$ in \eqref{factor} has valuation at least $a-b$.
+
+For $r>j$, expand the products and inverse products in \eqref{factor}.
+After removing the constant and linear terms, every remaining term has
+at least two factors of valuation $\ge a-b$. For $r\le j$, the prefactor
+already has valuation at least $a+2-2b$ and the product differs from $1$
+by an element of valuation at least $a-b$. Including $c_{jr}q^r$ gives
+respective error bounds
+\[
+ 2a-2b+\lceil h/2\rceil,\qquad 2a+2-3b+\lceil h/2\rceil.
+\]
+Both are at least $2a$ because $\lceil h/2\rceil\ge2b$ and
+$\lceil h/2\rceil+2\ge3b$ (check $b=0,1,2$, then use $h\ge3^b$).
+Since $F_0=0$ and $2a\ge P$, we have proved
+\begin{equation}\label{linearize}
+ F(3^a)\equiv3^aF_1\pmod {3^{a+3}}\qquad(a\ge3).
+\end{equation}
+
+It remains to obtain the valuation of $F_1$ from one value in
+\eqref{linearize}. We include the three initial cases in the same
+calculation. Differentiation after $x=\slf(z)$ acts by
+$D=\sqrt{1-x^4}\,d/dx$. Since
+\[
+ D^2 x^k=k(k-1)x^{k-2}-k(k+1)x^{k+2},
+\]
+$A_{8m+1}$ is the coefficient of $x$ in $(D^2)^{4m}x$. The table records
+this coefficient modulo $3^{e+1}$ in units of $3^e$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$a$ & $n$ & steps $4m$ & $e$ & $A_n/3^e\bmod3$\\
+\midrule
+0 & 9 & 4 & 3 & 1\\
+1 & 25 & 12 & 10 & 1\\
+2 & 73 & 36 & 29 & 1\\
+3 & 217 & 108 & 84 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, the following Python code verifies all four residues
+in one pass. Working modulo $3^{85}$ suffices for every row.
+\begin{verbatim}
+M = 3**85
+p = [0, 1]
+for step in range(1, 109):
+    q = [0] * (len(p) + 2)
+    for k, t in enumerate(p):
+        if k >= 2:
+            q[k-2] += k*(k-1)*t
+        q[k+2] -= k*(k+1)*t
+    p = [t % M for t in q]
+    for s, e in [(4, 3), (12, 10), (36, 29), (108, 84)]:
+        if step == s:
+            assert p[1] % 3**(e+1) == 3**e
+\end{verbatim}
+For $a=3$, \eqref{norm} and the last row give $\val(F(27))=84-81+2=5$.
+Equation~\eqref{linearize} modulo $3^6$ then forces $\val(F_1)=2$.
+For every $a\ge3$ the same congruence now gives $\val(F(3^a))=a+2$.
+Substitution in \eqref{norm} proves the theorem, with $a=0,1,2$ supplied
+by the first three rows.
+\end{document}
